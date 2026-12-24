@@ -8687,43 +8687,14 @@
       let active = items.find((item) => item.open) || null;
       let ticking = false;
       let lockUntil = 0;
-      let holdFrame = 0;
-      let holdToken = 0;
-
-      const stopHold = () => {
-        holdToken += 1;
-        if (holdFrame) { cancelAnimationFrame(holdFrame); holdFrame = 0; }
-      };
-
-      /* Offset only the layout shift from a collapsing reply above, leaving wheel/touch scrolling untouched */
-      const holdCentered = (item) => {
-        stopHold();
-        const token = holdToken;
-        const first = item.querySelector('.faq-item__q');
-        if (!first) return;
-        let lastTop = first.getBoundingClientRect().top + window.scrollY;
-        const start = performance.now();
-        const step = () => {
-          if (token !== holdToken) return;
-          const q = item.querySelector('.faq-item__q');
-          if (!q) return;
-          const top = q.getBoundingClientRect().top + window.scrollY;
-          const shift = top - lastTop;
-          if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: 'instant' });
-          lastTop = top;
-          holdFrame = performance.now() - start < 300 ? requestAnimationFrame(step) : 0;
-        };
-        holdFrame = requestAnimationFrame(step);
-      };
 
       /* One reply at a time: opening any question closes the previous one */
       const switchTo = (next) => {
         if (next === active) return;
         const prev = active;
+        active = next;
         if (next) setOpen(next, true);
         if (prev) setOpen(prev, false);
-        active = next;
-        if (next && !reduceMotion.matches) holdCentered(next);
       };
 
       items.forEach((item) => {
@@ -8732,8 +8703,7 @@
         summary.addEventListener('click', (e) => {
           if (reduceMotion.matches || typeof item.querySelector('.faq-item__body').animate !== 'function') return;
           e.preventDefault();
-          stopHold();
-          lockUntil = performance.now() + 360;
+          lockUntil = performance.now() + 320;
           if (item === active) {
             setOpen(item, false);
             active = null;
@@ -8769,7 +8739,7 @@
         });
         if (!target || target === active) return;
         switchTo(target);
-        lockUntil = performance.now() + 360;
+        lockUntil = performance.now() + 320;
       };
 
       window.addEventListener('scroll', () => {
