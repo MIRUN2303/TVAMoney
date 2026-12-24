@@ -5097,6 +5097,22 @@
 
     .faq-item__bubble p { margin: 0; }
 
+    /* Soft editorial reveal for the heading block as it enters and pins */
+    .js .faq__heading > * {
+      opacity: 0;
+      filter: blur(5px);
+      transform: translateY(14px);
+      transition: opacity 760ms var(--ease), transform 760ms var(--ease), filter 760ms var(--ease);
+    }
+
+    .js .faq__heading.is-in > * {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+
+    .js .faq__heading.is-in > :nth-child(2) { transition-delay: 110ms; }
+
     @media (min-width: 1024px) {
       .faq__heading {
         position: sticky;
@@ -5133,6 +5149,12 @@
       .faq-item__icon,
       .faq-item__icon::before,
       .faq-item__icon::after { transition: none; }
+      .js .faq__heading > * {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 
@@ -8023,6 +8045,22 @@
       const items = [...document.querySelectorAll('.faq-item')];
       if (!items.length) return;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const heading = document.querySelector('.faq__heading');
+      if (heading) {
+        if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+          heading.classList.add('is-in');
+        } else {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              heading.classList.add('is-in');
+              io.disconnect();
+            });
+          }, { threshold: 0.2 });
+          io.observe(heading);
+        }
+      }
 
       items.forEach((item) => {
         const summary = item.querySelector('.faq-item__q');
