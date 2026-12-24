@@ -8709,7 +8709,7 @@
           if (!q) return;
           const top = q.getBoundingClientRect().top + window.scrollY;
           const shift = top - lastTop;
-          if (Math.abs(shift) > 0.5) window.scrollBy({ top: -shift, behavior: 'instant' });
+          if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, behavior: 'instant' });
           lastTop = top;
           holdFrame = performance.now() - start < 300 ? requestAnimationFrame(step) : 0;
         };
