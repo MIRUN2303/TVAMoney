@@ -4927,7 +4927,7 @@
     .faq {
       position: relative;
       isolation: isolate;
-      overflow: hidden;
+      overflow: clip;
       padding: clamp(56px, 6vw, 88px) 0 clamp(64px, 7vw, 104px);
       background:
         radial-gradient(52% 42% at 92% 2%, rgba(20, 75, 148, 0.075), transparent 72%),
@@ -4995,7 +4995,7 @@
       border-radius: 18px 18px 6px 18px;
       background: #fff;
       color: var(--navy);
-      font-size: clamp(0.9375rem, 0.92rem + 0.16vw, 1.0625rem);
+      font-size: clamp(1rem, 0.94rem + 0.28vw, 1.1875rem);
       font-weight: 600;
       line-height: 1.38;
       letter-spacing: -0.008em;
@@ -5100,7 +5100,8 @@
     @media (min-width: 1024px) {
       .faq__heading {
         position: sticky;
-        top: 104px;
+        top: 50vh;
+        transform: translateY(-50%);
       }
     }
 
@@ -5117,9 +5118,9 @@
       .faq { padding: clamp(44px, 10vw, 60px) 0 clamp(52px, 12vw, 72px); }
       .faq__list { gap: 10px; }
       .faq-item__q {
-        padding: 10px 11px 10px 15px;
+        padding: 11px 12px 11px 16px;
         gap: 10px;
-        font-size: 0.9375rem;
+        font-size: 1rem;
       }
       .faq-item__icon { width: 22px; height: 22px; }
       .faq-item__answer { gap: 8px; padding-top: 10px; }
