@@ -4177,6 +4177,390 @@
       .learn__sound,
       .learn__channel { transition: none; }
     }
+
+    /* ---------- Testimonials ---------- */
+    .testimonial {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(24px, 3.5vw, 52px) 0 clamp(72px, 8vw, 112px);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(20, 75, 148, 0.14) 1.1px, transparent 1.6px),
+        linear-gradient(180deg, #F7FAFD 0%, #E8F0F8 100%);
+      background-size: 22px 22px, 100% 100%;
+      scroll-margin-top: 88px;
+    }
+
+    .testimonial__head {
+      max-width: 660px;
+      margin: 0 auto clamp(28px, 3.6vw, 46px);
+      text-align: center;
+    }
+
+    .testimonial__eyebrow {
+      margin: 0 0 clamp(10px, 1.2vw, 16px);
+      color: var(--blue);
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.3;
+    }
+
+    .testimonial__title {
+      margin: 0 0 clamp(12px, 1.4vw, 18px);
+      color: var(--navy);
+      font-size: clamp(2rem, 1.35rem + 2.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+    }
+
+    .testimonial__lead {
+      max-width: 50ch;
+      margin: 0 auto;
+      color: var(--slate);
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      line-height: 1.65;
+    }
+
+    .testimonial__stage {
+      position: relative;
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    .testimonial__viewport {
+      overflow: hidden;
+      border-radius: clamp(24px, 2.6vw, 34px);
+    }
+
+    .testimonial__viewport:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    /* Without JS every voice stays readable as a plain stacked list */
+    .testimonial__track {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: clamp(22px, 3vw, 30px);
+    }
+
+    .testimonial__slide {
+      min-width: 0;
+      padding: 0 clamp(14px, 2.6vw, 36px) 0 clamp(58px, 6vw, 84px);
+    }
+
+    .js .testimonial__track {
+      display: flex;
+      gap: 0;
+      transition: transform 560ms var(--ease);
+    }
+
+    .js .testimonial__track.is-snapping { transition: none; }
+
+    .js .testimonial__slide {
+      flex: 0 0 100%;
+      display: flex;
+      padding: clamp(30px, 3.4vw, 46px) clamp(14px, 2.6vw, 36px) clamp(30px, 3.4vw, 46px) clamp(58px, 6vw, 84px);
+      perspective: 1200px;
+    }
+
+    .testimonial__card {
+      --portrait-w: clamp(190px, 25vw, 300px);
+      --overhang: clamp(18px, 2.2vw, 30px);
+      --pull: calc(var(--portrait-w) * 0.46);
+      display: grid;
+      grid-template-columns: var(--portrait-w) minmax(0, 1fr);
+      align-items: center;
+      align-content: center;
+      width: 100%;
+      margin: 0;
+    }
+
+    /* TiltedCard-style 3D tilt toward the cursor */
+    .js .testimonial__card {
+      --tilt-rx: 0deg;
+      --tilt-ry: 0deg;
+      --tilt-scale: 1;
+      --glare-x: 50%;
+      --glare-y: 50%;
+      --glare-o: 0;
+      transform: rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) scale(var(--tilt-scale));
+      transition: transform 420ms var(--ease);
+    }
+
+    .js .testimonial__card.is-tilting {
+      transition-duration: 90ms;
+      transition-timing-function: linear;
+    }
+
+    .testimonial__photo-wrap {
+      position: relative;
+      z-index: 2;
+      grid-column: 1;
+      grid-row: 1;
+      isolation: isolate;
+    }
+
+    /* Navy plate peeking out behind the portrait, as in the reference */
+    .testimonial__photo-wrap::before {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      top: calc(var(--overhang) + 12px);
+      bottom: calc(var(--overhang) + 12px);
+      left: clamp(-28px, -2.2vw, -16px);
+      right: 24%;
+      border-radius: clamp(18px, 2vw, 26px);
+      background: #081D39;
+    }
+
+    /* Coral dot grid tucked at the portrait's lower-left corner */
+    .testimonial__photo-wrap::after {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      left: clamp(-56px, -4.2vw, -36px);
+      bottom: calc(-1 * clamp(12px, 1.4vw, 18px));
+      width: 66px;
+      height: 60px;
+      background-image: radial-gradient(circle, rgba(240, 99, 33, 0.75) 1.7px, transparent 2.1px);
+      background-size: 13px 13px;
+      pointer-events: none;
+    }
+
+    .testimonial__portrait {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 275 / 310;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: clamp(20px, 2.2vw, 30px);
+      background:
+        linear-gradient(155deg, #EAF2FA 0%, #CBDFF2 100%) padding-box,
+        linear-gradient(135deg, #FFD3B5 0%, var(--orange) 30%, #FFE4D1 52%, var(--orange) 74%, #B8450F 100%) border-box;
+      box-shadow: 0 24px 46px -30px rgba(12, 39, 72, 0.55);
+    }
+
+    .testimonial__portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .testimonial__portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(110% 110% at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 58%);
+      opacity: var(--glare-o, 0);
+      transition: opacity 320ms var(--ease);
+    }
+
+    .testimonial__initials {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      color: var(--blue);
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(2.5rem, 4.4vw, 4rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .testimonial__panel {
+      position: relative;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      z-index: 1;
+      margin: var(--overhang) 0 var(--overhang) var(--pull);
+      padding: clamp(26px, 3vw, 40px) clamp(22px, 3.2vw, 46px) clamp(26px, 3vw, 38px) calc(var(--portrait-w) * 0.54 + clamp(24px, 3vw, 46px));
+      border-radius: clamp(22px, 2.4vw, 34px);
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.07), transparent 48%), var(--navy);
+      color: var(--on-dark);
+      box-shadow: 0 36px 64px -44px rgba(12, 39, 72, 0.6);
+    }
+
+    .testimonial__panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(70% 90% at var(--glare-x, 50%) var(--glare-y, 50%), rgba(221, 232, 247, 0.13), transparent 64%);
+      opacity: var(--glare-o, 0);
+      transition: opacity 320ms var(--ease);
+    }
+
+    .testimonial__tag {
+      margin: 0 0 clamp(10px, 1.1vw, 14px);
+      color: var(--orange);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .testimonial__quote {
+      margin: 0;
+      color: #fff;
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.0625rem, 0.95rem + 0.55vw, 1.3125rem);
+      line-height: 1.58;
+      text-wrap: pretty;
+      quotes: '\201C' '\201D';
+    }
+
+    .testimonial__quote::before { content: open-quote; margin-right: 2px; }
+    .testimonial__quote::after { content: close-quote; }
+    .testimonial__quote::before,
+    .testimonial__quote::after { color: var(--orange); }
+
+    .testimonial__who {
+      display: flex;
+      align-items: center;
+      margin-top: clamp(14px, 1.8vw, 22px);
+    }
+
+    .testimonial__name {
+      color: #fff;
+      font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .testimonial__controls {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 1.6vw, 18px);
+      margin-top: clamp(6px, 1vw, 12px);
+    }
+
+    .js .testimonial__controls { display: flex; }
+
+    .testimonial__nav {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid rgba(20, 75, 148, 0.4);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--blue);
+      cursor: pointer;
+      transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+    }
+
+    .testimonial__nav:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .testimonial__nav:active { transform: scale(0.94); }
+    .testimonial__nav svg { width: 18px; height: 18px; }
+
+    .testimonial__dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .testimonial__dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(20, 75, 148, 0.28);
+      cursor: pointer;
+      transition: background-color 220ms var(--ease), transform 220ms var(--ease);
+    }
+
+    .testimonial__dot::after {
+      content: '';
+      position: absolute;
+      inset: -8px -4px;
+    }
+
+    .testimonial__dot:hover { background: rgba(20, 75, 148, 0.55); }
+
+    .testimonial__dot[aria-selected="true"] {
+      background: var(--blue);
+      transform: scale(1.35);
+    }
+
+    @media (max-width: 760px) {
+      .testimonial__slide { padding: 0 8px 0 44px; }
+
+      .js .testimonial__slide {
+        padding: clamp(26px, 6vw, 34px) clamp(8px, 2.6vw, 16px) clamp(26px, 6vw, 34px) clamp(44px, 9vw, 62px);
+      }
+
+      .testimonial__card {
+        --portrait-w: clamp(146px, 42vw, 190px);
+        --overhang: clamp(34px, 9vw, 46px);
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testimonial__photo-wrap {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        width: var(--portrait-w);
+        margin-left: clamp(14px, 5vw, 34px);
+      }
+
+      .testimonial__photo-wrap::before {
+        top: clamp(14px, 4vw, 22px);
+        bottom: clamp(14px, 4vw, 22px);
+        left: clamp(-20px, -4vw, -12px);
+        right: 22%;
+      }
+
+      .testimonial__photo-wrap::after {
+        left: clamp(-42px, -9vw, -28px);
+        bottom: -12px;
+        width: 54px;
+        height: 48px;
+        background-size: 11px 11px;
+      }
+
+      .testimonial__panel {
+        grid-column: 1;
+        grid-row: 2;
+        margin: calc(-1 * var(--overhang)) 0 0;
+        padding: calc(var(--overhang) + clamp(22px, 5vw, 30px)) clamp(20px, 5vw, 30px) clamp(24px, 5vw, 32px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .testimonial__track { transition: none; }
+      .js .testimonial__card {
+        transform: none;
+        transition: none;
+      }
+      .testimonial__portrait::after,
+      .testimonial__panel::after { display: none; }
+      .testimonial__nav,
+      .testimonial__dot { transition: none; }
+    }
   </style>
 
 </head>
@@ -5050,6 +5434,160 @@
           </div>
 
           <div class="learn__sheen" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (#testimonial): real words from Ara Financial Services clients, trimmed to short passages; photos from arafinserv.com -->
+    <section class="testimonial" id="testimonial" aria-labelledby="testimonial-title">
+      <div class="container">
+        <header class="testimonial__head">
+          <p class="testimonial__eyebrow">Voices</p>
+          <h2 class="testimonial__title" id="testimonial-title">What clients say</h2>
+          <p class="testimonial__lead">Real words from people who invest with Ara Financial Services.</p>
+        </header>
+
+        <div class="testimonial__stage" data-testimonial-stage>
+          <div class="testimonial__viewport" data-testimonial-viewport tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
+            <ul class="testimonial__track" data-testimonial-track>
+              <li class="testimonial__slide is-active" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/prashant-admane.jpg" alt="" width="275" height="310" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">The way the Ara team deals with people is very impressive. The team gives individual attention and provides timely resolution to our queries. Their professional approach of updating market status every day and providing a summary of our investments every week made me fan of Ara.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Prashant Admane</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/s-k-sharma.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">I have received investment related services from ARA Financial Services for more than a decade. In my experience their services are prompt and earnest, I take my own decisions regarding investments however I find their inputs valuable and worth considering.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">S.K. Sharma</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/aviroop-sengupta.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">Reliable, Transparent and Accountable.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Aviroop Sengupta</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/vaibhav-joshi.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">Good &amp; prompt services and candid feedback on the queries gives further confidence. Discussions on investment strategies are always two ways with clear and good explanation.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Vaibhav Joshi</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/satish-shinde.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">Ara is a complete platform for investors. It is on the right path to create a wealth for you.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Satish Shinde</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/royden-dsouza.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">Ara financial services is very professional firm who give immense value addition for your investments. I'm personally invested with them with my investment manager Mr Pratik Vora.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Royden Dsouza</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/vasu-chabbra.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">Ara is indeed a great platform for investment. I love the fact that there are so many options for Mutual Funds on their platform.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Vasu Chabbra</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/mou-senroy.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">Well I have been investing through Ara for few years and I would say that this has been always a hassle free journey with them. Timely updates, monthly statements/reports, current market updates.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Mou SenRoy</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait" aria-hidden="true">
+                      <span class="testimonial__initials">AC</span>
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">In their words</p>
+                    <blockquote class="testimonial__quote">I came to know about Ara through my colleague. I am very happy to be associated with them for the past 2.5 years. They understand our requirements well and are extremely professional in regards to the service they provide.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Akshay C</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+            </ul>
+          </div>
+
+          <div class="testimonial__controls">
+            <button class="testimonial__nav testimonial__nav--prev" type="button" data-testimonial-prev aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <div class="testimonial__dots" data-testimonial-dots role="tablist" aria-label="Testimonial slides"></div>
+            <button class="testimonial__nav testimonial__nav--next" type="button" data-testimonial-next aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -6391,6 +6929,193 @@
         window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - offset);
         root.style.scrollBehavior = '';
       });
+  </script>
+  <script>
+    (() => {
+      const stage = document.querySelector('[data-testimonial-stage]');
+      if (!stage) return;
+      const track = stage.querySelector('[data-testimonial-track]');
+      const slides = Array.from(track.querySelectorAll('[data-testimonial-slide]'));
+      const dotsWrap = stage.querySelector('[data-testimonial-dots]');
+      const prev = stage.querySelector('[data-testimonial-prev]');
+      const next = stage.querySelector('[data-testimonial-next]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const count = slides.length;
+      let index = 0;
+      let pos = 1;
+      let timer = null;
+      let hovered = false;
+      let focused = false;
+      let inView = !('IntersectionObserver' in window);
+
+      /* Clone the last and first slides so wraps travel one step sideways, then snap invisibly onto the real slide */
+      const cloneEdge = (slide) => {
+        const clone = slide.cloneNode(true);
+        clone.classList.remove('is-active');
+        clone.removeAttribute('data-testimonial-slide');
+        clone.setAttribute('data-testimonial-clone', '');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+        return clone;
+      };
+      if (count > 1) {
+        track.insertBefore(cloneEdge(slides[count - 1]), slides[0]);
+        track.appendChild(cloneEdge(slides[0]));
+      }
+
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'testimonial__dot';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Testimonial ' + (i + 1) + ' of ' + count);
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        b.tabIndex = i === 0 ? 0 : -1;
+        b.addEventListener('click', () => go(i, true));
+        dotsWrap.appendChild(b);
+      });
+      const dots = Array.from(dotsWrap.querySelectorAll('.testimonial__dot'));
+
+      const render = () => {
+        track.style.transform = 'translateX(-' + (pos * 100) + '%)';
+        index = pos === 0 ? count - 1 : pos === count + 1 ? 0 : pos - 1;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+        dots.forEach((d, i) => {
+          const on = i === index;
+          d.setAttribute('aria-selected', String(on));
+          d.tabIndex = on ? 0 : -1;
+        });
+      };
+
+      const settle = () => {
+        if (pos !== 0 && pos !== count + 1) return;
+        pos = pos === 0 ? count : 1;
+        track.classList.add('is-snapping');
+        render();
+        track.getBoundingClientRect();
+        track.classList.remove('is-snapping');
+      };
+
+      track.addEventListener('transitionend', (e) => {
+        if (e.target === track && e.propertyName === 'transform') settle();
+      });
+
+      const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+      const canPlay = () => inView && !hovered && !focused && !reduceMotion.matches;
+
+      const sync = () => {
+        if (!canPlay()) { stop(); return; }
+        if (!timer) timer = setInterval(() => step(1, false), 6500);
+      };
+
+      const move = (nextPos, user) => {
+        settle();
+        if (nextPos === pos) return;
+        pos = nextPos;
+        render();
+        if (reduceMotion.matches) settle();
+        if (user) { stop(); sync(); }
+      };
+
+      const step = (dir, user) => {
+        settle();
+        move(pos + dir, user);
+      };
+
+      const go = (i, user) => {
+        settle();
+        const target = ((i % count) + count) % count;
+        if (target === index) return;
+        if (target === index + 1) move(pos + 1, user);
+        else if (target === index - 1) move(pos - 1, user);
+        else if (index === count - 1 && target === 0) move(pos + 1, user);
+        else if (index === 0 && target === count - 1) move(pos - 1, user);
+        else move(target + 1, user);
+      };
+
+      if (prev) prev.addEventListener('click', () => step(-1, true));
+      if (next) next.addEventListener('click', () => step(1, true));
+
+      /* TiltedCard-style effect: the active card turns toward the cursor, catches a glare and settles back on leave */
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const cards = slides.map((s) => s.querySelector('.testimonial__card')).filter(Boolean);
+
+      const resetTilt = (card) => {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--tilt-rx');
+        card.style.removeProperty('--tilt-ry');
+        card.style.removeProperty('--tilt-scale');
+        card.style.removeProperty('--glare-x');
+        card.style.removeProperty('--glare-y');
+        card.style.removeProperty('--glare-o');
+      };
+
+      cards.forEach((card) => {
+        let rect = null;
+        let stuck = false;
+        const allow = (e) => e.pointerType !== 'touch' && finePointer.matches && !reduceMotion.matches && card.parentElement.classList.contains('is-active');
+        const release = () => {
+          rect = null;
+          stuck = false;
+          resetTilt(card);
+        };
+        card.addEventListener('pointerenter', (e) => {
+          if (!allow(e)) return;
+          rect = card.getBoundingClientRect();
+          stuck = true;
+          card.classList.add('is-tilting');
+        });
+        card.addEventListener('pointermove', (e) => {
+          if (!rect || !allow(e)) return;
+          if (!stuck) {
+            rect = card.getBoundingClientRect();
+            stuck = true;
+            card.classList.add('is-tilting');
+          }
+          const x = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+          const y = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
+          card.style.setProperty('--tilt-rx', ((0.5 - y) * 12).toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-scale', '1.015');
+          card.style.setProperty('--glare-x', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--glare-y', (y * 100).toFixed(1) + '%');
+          card.style.setProperty('--glare-o', '1');
+        });
+        card.addEventListener('pointerleave', release);
+        card.addEventListener('pointercancel', release);
+      });
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        step(e.key === 'ArrowRight' ? 1 : -1, true);
+        if (dots.includes(document.activeElement)) dots[index].focus();
+        e.preventDefault();
+      });
+
+      stage.addEventListener('mouseenter', () => { hovered = true; sync(); });
+      stage.addEventListener('mouseleave', () => { hovered = false; sync(); });
+      stage.addEventListener('focusin', () => { focused = true; sync(); });
+      stage.addEventListener('focusout', (e) => {
+        if (!stage.contains(e.relatedTarget)) { focused = false; sync(); }
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((en) => { inView = en.isIntersecting; });
+          sync();
+        }, { threshold: 0.3 }).observe(stage);
+      }
+
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', sync);
+      else if (reduceMotion.addListener) reduceMotion.addListener(sync);
+
+      track.classList.add('is-snapping');
+      render();
+      track.getBoundingClientRect();
+      track.classList.remove('is-snapping');
+      sync();
+    })();
   </script>
 </body>
 </html>
