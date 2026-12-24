@@ -4934,6 +4934,75 @@
         radial-gradient(42% 36% at 0% 100%, rgba(240, 99, 33, 0.055), transparent 74%),
         var(--paper);
       scroll-margin-top: 88px;
+
+    }
+
+    /* Low-opacity shapes behind the conversation; they drift with scroll so the page feels in motion */
+    .faq__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .faq > .container { position: relative; z-index: 1; }
+
+    .faq__shape {
+      position: absolute;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .faq__shape--ring {
+      top: 14%;
+      left: clamp(-230px, -11vw, -100px);
+      width: clamp(280px, 36vw, 520px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(20, 75, 148, 0.15);
+      border-radius: 50%;
+      transform: translate3d(0, calc(var(--faq-y, 0px) * 0.06), 0);
+    }
+
+    .faq__shape--arc {
+      top: 52%;
+      right: clamp(-280px, -13vw, -120px);
+      width: clamp(320px, 42vw, 600px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(240, 99, 33, 0.22);
+      border-radius: 50%;
+      transform: translate3d(0, calc(var(--faq-y, 0px) * -0.05), 0);
+    }
+
+    .faq__shape--dots {
+      top: 70%;
+      left: 4%;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(rgba(20, 75, 148, 0.24) 1.4px, transparent 1.6px) 0 0 / 18px 18px;
+      -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+      mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+      transform: translate3d(0, calc(var(--faq-y, 0px) * 0.09), 0);
+    }
+
+    .faq__shape--frame {
+      top: 31%;
+      right: 7%;
+      width: clamp(84px, 9vw, 132px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(20, 75, 148, 0.16);
+      border-radius: 26px;
+      transform: translate3d(0, calc(var(--faq-y, 0px) * -0.07), 0) rotate(14deg);
+    }
+
+    .faq__shape--dot {
+      top: 24%;
+      left: 45%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(240, 99, 33, 0.32);
+      transform: translate3d(0, calc(var(--faq-y, 0px) * 0.12), 0);
     }
 
     .faq__grid {
@@ -4978,6 +5047,8 @@
       flex-direction: column;
       gap: clamp(10px, 1.2vw, 14px);
       min-width: 0;
+      /* Tail room so the final questions can still reach the frame centre while heading stays pinned */
+      padding-bottom: 42vh;
     }
 
     .faq-item { min-width: 0; }
@@ -5035,15 +5106,19 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 9px;
-      height: 1.6px;
-      border-radius: 2px;
-      background: currentColor;
-      transform: translate(-50%, -50%);
-      transition: transform 240ms var(--ease);
+      width: 4px;
+      height: 8px;
+      border: 0 solid currentColor;
+      border-width: 0 1.7px 1.7px 0;
+      transform: translate(-50%, -58%) rotate(45deg);
+      transition: transform 240ms var(--ease), opacity 140ms var(--ease);
     }
 
-    .faq-item__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    /* Single tick while awaiting a reply; second tick appears once the answer is open */
+    .faq-item__icon::after {
+      opacity: 0;
+      transform: translate(-35%, -58%) rotate(45deg);
+    }
 
     .faq-item[open] .faq-item__q {
       border-color: var(--blue);
@@ -5061,7 +5136,12 @@
       color: #FFD3B5;
     }
 
-    .faq-item[open] .faq-item__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-item[open] .faq-item__icon::before { transform: translate(-80%, -58%) rotate(45deg); }
+
+    .faq-item[open] .faq-item__icon::after {
+      opacity: 1;
+      transform: translate(-8%, -58%) rotate(45deg);
+    }
 
     .faq-item__body { overflow: visible; }
 
@@ -5145,6 +5225,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .faq__shape { transform: none !important; }
       .faq-item__q,
       .faq-item__icon,
       .faq-item__icon::before,
@@ -5155,6 +5236,415 @@
         transform: none;
         transition: none;
       }
+    }
+
+    /* ---------- Closing app banner (#closing) ---------- */
+    .closing {
+      padding: clamp(4px, 1.2vw, 16px) 0 clamp(64px, 7vw, 96px);
+      background: var(--paper);
+    }
+
+    .closing__card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      aspect-ratio: 1672 / 941;
+      overflow: hidden;
+      border-radius: clamp(20px, 2.4vw, 32px);
+      background: var(--orange);
+      box-shadow: 0 30px 60px -42px rgba(12, 39, 72, 0.45);
+    }
+
+    .closing__art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 100% 50%;
+    }
+
+    .closing__panel {
+      position: relative;
+      z-index: 1;
+      width: min(480px, 100%);
+      margin: clamp(20px, 3vw, 44px);
+      padding: clamp(26px, 3.4vw, 48px);
+      border-radius: clamp(18px, 1.8vw, 24px);
+      background: var(--white);
+      box-shadow: 0 22px 44px -28px rgba(12, 39, 72, 0.5);
+    }
+
+    .closing__title {
+      margin: 0 0 clamp(12px, 1.4vw, 18px);
+      color: var(--navy);
+      font-size: clamp(1.75rem, 1.2rem + 2vw, 2.875rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .closing__title em {
+      color: var(--blue);
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .closing__lead {
+      margin: 0 0 clamp(20px, 2.4vw, 30px);
+      color: var(--slate);
+      font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+      line-height: 1.68;
+      text-wrap: pretty;
+    }
+
+    .closing__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .closing__btn {
+      border-color: rgba(12, 39, 72, 0.4);
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .closing__btn:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    @media (max-width: 1000px) {
+      .closing__card {
+        display: block;
+        aspect-ratio: auto;
+        border-radius: 24px;
+      }
+      .closing__art {
+        position: static;
+        height: clamp(190px, 42vw, 300px);
+        object-position: 80% 66%;
+      }
+      .closing__panel {
+        width: auto;
+        margin: 0 12px 12px;
+        padding: clamp(22px, 4.5vw, 34px);
+        border-radius: 16px;
+      }
+      .closing__title { font-size: clamp(1.625rem, 1.2rem + 3vw, 2.375rem); }
+    }
+
+    @media (max-width: 560px) {
+      .closing { padding-bottom: clamp(48px, 12vw, 68px); }
+      .closing__actions { flex-direction: column; align-items: stretch; }
+      .closing__actions .btn { width: 100%; }
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(48px, 6vw, 72px) 0 clamp(28px, 3vw, 36px);
+      background:
+        radial-gradient(78% 70% at 84% 2%, rgba(74, 140, 228, 0.5) 0%, rgba(74, 140, 228, 0) 62%),
+        linear-gradient(158deg, #1A57A9 0%, #144B94 36%, #103F82 72%, #0C336B 100%);
+      color: #fff;
+    }
+
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(46% 54% at 100% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(38% 46% at 0% 100%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 72%);
+    }
+
+    .site-footer > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-footer :focus-visible { outline-color: #fff; }
+
+    .site-footer__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(28px, 4vw, 64px);
+    }
+
+    .site-footer__brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .site-footer__brand-link {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 16px;
+    }
+
+    .site-footer__tile {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .site-footer__logo {
+      width: 126px;
+      height: auto;
+    }
+
+    .site-footer__reg {
+      margin: 0;
+      max-width: 38ch;
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .site-footer__tagline {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .site-footer__col { min-width: 0; }
+
+    .site-footer__heading {
+      margin: 0 0 10px;
+      color: var(--on-dark);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .site-footer__links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-footer__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: color 180ms var(--ease);
+    }
+
+    .site-footer__link:hover {
+      color: #FFD3B5;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .site-footer__contact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      color: var(--on-dark);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      list-style: none;
+      text-wrap: pretty;
+    }
+
+    .site-footer__contact a {
+      color: #fff;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.4);
+      text-underline-offset: 0.2em;
+      transition: color 180ms var(--ease);
+    }
+
+    .site-footer__contact a:hover {
+      color: #FFD3B5;
+      text-decoration-color: currentColor;
+    }
+
+    .site-footer__base {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-top: clamp(32px, 4vw, 48px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .site-footer__disclaimer {
+      margin: 0;
+      max-width: 78ch;
+      color: var(--on-dark-muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .site-footer__copy {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .site-footer__brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 560px) {
+      .site-footer { padding-top: 44px; }
+      .site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .site-footer__links { max-width: 360px; }
+    }
+
+    .site-footer__link--btn {
+      border: 0;
+      padding: 0;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ---------- Launch updates popup ---------- */
+    .updates {
+      width: min(440px, calc(100% - 32px));
+      padding: 0;
+      border: 0;
+      border-radius: 24px;
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 40px 80px -30px rgba(6, 21, 42, 0.55);
+    }
+
+    .updates::backdrop {
+      background: rgba(8, 25, 48, 0.58);
+    }
+
+    .updates__inner {
+      position: relative;
+      padding: clamp(24px, 5vw, 36px);
+    }
+
+    .updates__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--navy);
+      font: 400 1.375rem/1 var(--font);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease);
+    }
+
+    .updates__close:hover { background: var(--mist); }
+
+    .updates__title {
+      margin: 0 44px 10px 0;
+      color: var(--navy);
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .updates__lead {
+      margin: 0;
+      color: var(--slate);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .updates__form {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .updates__input {
+      flex: 1 1 180px;
+      min-width: 0;
+      height: 52px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--navy);
+      font: inherit;
+      font-size: 0.9375rem;
+    }
+
+    .updates__input:focus {
+      outline: 3px solid rgba(20, 75, 148, 0.35);
+      outline-offset: 2px;
+      border-color: var(--blue);
+    }
+
+    .updates__input[aria-invalid="true"] { border-color: #B42318; }
+
+    .updates__submit { flex: none; padding: 0 22px; }
+
+    .updates__status {
+      min-height: 1.4em;
+      margin: 12px 0 0;
+      color: var(--slate);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .updates__status[data-state="error"] { color: #B42318; }
+    .updates__status[data-state="ok"] { color: var(--blue); font-weight: 600; }
+
+    .updates__note {
+      margin: 4px 0 0;
+      color: var(--slate);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 440px) {
+      .updates__form { flex-direction: column; }
+      .updates__submit { width: 100%; }
     }
   </style>
 
@@ -5645,7 +6135,7 @@
       </div>
     </section>
 
-    <section class="launch" id="app" aria-labelledby="launch-title" data-launch>
+    <section class="launch" id="app" aria-labelledby="launch-title" data-launch hidden>
       <div class="launch__track">
         <div class="launch__stage">
           <div class="launch__frame" data-launch-frame>
@@ -6263,6 +6753,13 @@
 
     <!-- FAQ (#faq): questions as outgoing bubbles, answers as replies from the TVAM Money app logo -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__bg" aria-hidden="true">
+        <span class="faq__shape faq__shape--ring"></span>
+        <span class="faq__shape faq__shape--arc"></span>
+        <span class="faq__shape faq__shape--dots"></span>
+        <span class="faq__shape faq__shape--frame"></span>
+        <span class="faq__shape faq__shape--dot"></span>
+      </div>
       <div class="container">
         <div class="faq__grid">
           <header class="faq__heading">
@@ -6425,7 +6922,83 @@
       </div>
     </section>
 
+    <section class="closing" id="closing" aria-labelledby="closing-title">
+      <div class="container">
+        <div class="closing__card">
+          <img class="closing__art" src="assets/app/launch-banner-right.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+          <div class="closing__panel">
+            <h2 class="closing__title" id="closing-title">The TVAM Money app is <em>in development.</em></h2>
+            <p class="closing__lead">Until it arrives, use the calculators and learn at your pace. No account or sign-up is needed to use them.</p>
+            <div class="closing__actions">
+              <a class="btn btn--blue" href="#calculators">Try the calculators</a>
+              <button class="btn closing__btn" type="button" data-updates-open aria-haspopup="dialog" aria-controls="updates-dialog">Get launch updates</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="site-footer__brand-link" href="#top" aria-label="TVAM Money, back to top">
+            <span class="site-footer__tile">
+              <img class="site-footer__logo" src="assets/brand/tvam-money-wordmark.png" width="490" height="143" alt="TVAM Money" loading="lazy" decoding="async">
+            </span>
+          </a>
+          <p class="site-footer__reg">Ara Financial Services Pvt. Ltd. — AMFI-registered Mutual Fund Distributor. ARN-76035.</p>
+          <p class="site-footer__tagline">See the whole picture before you invest.</p>
+        </div>
+
+        <nav class="site-footer__col" aria-labelledby="footer-explore">
+          <h2 class="site-footer__heading" id="footer-explore">Explore</h2>
+          <ul class="site-footer__links">
+            <li><a class="site-footer__link" href="#why">Why TVAM</a></li>
+            <li><a class="site-footer__link" href="#costs">Costs</a></li>
+            <li><a class="site-footer__link" href="#how">How it works</a></li>
+            <li><a class="site-footer__link" href="#calculators">Calculators</a></li>
+            <li><a class="site-footer__link" href="#learn">Learn</a></li>
+            <li><a class="site-footer__link" href="#about">About</a></li>
+            <li><a class="site-footer__link" href="#faq">FAQ</a></li>
+            <li><button class="site-footer__link site-footer__link--btn" type="button" data-updates-open aria-haspopup="dialog" aria-controls="updates-dialog">The app</button></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <h2 class="site-footer__heading">Contact</h2>
+          <ul class="site-footer__contact">
+            <li><a href="mailto:ara@arafinserv.com">ara@arafinserv.com</a></li>
+            <li><a href="tel:+918040981827">080 40981827</a> · Mon–Fri, 9.30 am–5.30 pm</li>
+            <li>S-05, Concourse, Lower Ground Floor, ITPB, Whitefield, Bengaluru – 560066</li>
+            <li><a href="https://www.youtube.com/@arafinserv" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__base">
+        <p class="site-footer__disclaimer">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
+        <p class="site-footer__copy">© 2026 TVAM Money</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="updates" id="updates-dialog" aria-labelledby="updates-title" data-updates-dialog>
+    <div class="updates__inner">
+      <button class="updates__close" type="button" aria-label="Close" data-updates-close>&times;</button>
+      <h2 class="updates__title" id="updates-title">Get launch updates</h2>
+      <p class="updates__lead">Leave your email and we'll write once when the TVAM Money app is ready for you. Until then, use the calculators and learn at your pace.</p>
+      <form class="updates__form" data-updates-form novalidate>
+        <label class="sr-only" for="updates-email">Email address</label>
+        <input class="updates__input" id="updates-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="updates-status updates-note">
+        <button class="btn btn--blue updates__submit" type="submit">Notify me</button>
+      </form>
+      <p class="updates__status" id="updates-status" role="status" aria-live="polite" data-updates-status></p>
+      <p class="updates__note" id="updates-note">We'll only use this address to tell you when the app launches.</p>
+    </div>
+  </dialog>
 
   <script>
     (() => {
@@ -8040,11 +8613,13 @@
   </script>
 
   <script>
-    /* FAQ accordion: native details, animated height when motion is allowed */
+    /* FAQ accordion: native details, smooth height, and scroll-driven one-at-a-time replies near viewport centre */
     (() => {
       const items = [...document.querySelectorAll('.faq-item')];
       if (!items.length) return;
+      const section = document.querySelector('#faq');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const running = new WeakMap();
 
       const heading = document.querySelector('.faq__heading');
       if (heading) {
@@ -8062,51 +8637,200 @@
         }
       }
 
-      items.forEach((item) => {
-        const summary = item.querySelector('.faq-item__q');
+      const setOpen = (item, opening) => {
         const body = item.querySelector('.faq-item__body');
-        if (!summary || !body) return;
-        let running = null;
-
-        summary.addEventListener('click', (e) => {
-          if (reduceMotion.matches || typeof body.animate !== 'function') return;
-          e.preventDefault();
-          const opening = !item.open;
-
-          if (running) {
-            running.cancel();
-            running = null;
+        if (!body) return;
+        const prev = running.get(item);
+        let from = null;
+        if (prev) {
+          from = body.getBoundingClientRect().height;
+          prev.cancel();
+          running.delete(item);
+          body.style.overflow = '';
+          body.style.height = '';
+          body.style.opacity = '';
+        }
+        if (reduceMotion.matches || typeof body.animate !== 'function') {
+          item.open = opening;
+          return;
+        }
+        if (!prev && item.open === opening) return;
+        if (from == null) from = item.open ? body.getBoundingClientRect().height : 0;
+        if (opening) item.open = true;
+        const to = opening ? body.scrollHeight : 0;
+        if (Math.abs(to - from) < 1) {
+          item.open = opening;
+          return;
+        }
+        body.style.overflow = 'hidden';
+        const anim = body.animate(
+          [
+            { height: from + 'px', opacity: opening ? 0 : 1 },
+            { height: to + 'px', opacity: opening ? 1 : 0 },
+          ],
+          { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' },
+        );
+        running.set(item, anim);
+        anim.finished.then(
+          () => {
+            if (running.get(item) !== anim) return;
+            running.delete(item);
+            if (!opening) item.open = false;
             body.style.overflow = '';
             body.style.height = '';
             body.style.opacity = '';
+          },
+          () => {},
+        );
+      };
+
+      let active = items.find((item) => item.open) || null;
+      let ticking = false;
+      let lockUntil = 0;
+      let holdFrame = 0;
+      let holdToken = 0;
+
+      const stopHold = () => {
+        holdToken += 1;
+        if (holdFrame) { cancelAnimationFrame(holdFrame); holdFrame = 0; }
+      };
+
+      /* Offset only the layout shift from a collapsing reply above, leaving wheel/touch scrolling untouched */
+      const holdCentered = (item) => {
+        stopHold();
+        const token = holdToken;
+        const first = item.querySelector('.faq-item__q');
+        if (!first) return;
+        let lastTop = first.getBoundingClientRect().top + window.scrollY;
+        const start = performance.now();
+        const step = () => {
+          if (token !== holdToken) return;
+          const q = item.querySelector('.faq-item__q');
+          if (!q) return;
+          const top = q.getBoundingClientRect().top + window.scrollY;
+          const shift = top - lastTop;
+          if (Math.abs(shift) > 0.5) window.scrollBy({ top: -shift, behavior: 'instant' });
+          lastTop = top;
+          holdFrame = performance.now() - start < 300 ? requestAnimationFrame(step) : 0;
+        };
+        holdFrame = requestAnimationFrame(step);
+      };
+
+      /* One reply at a time: opening any question closes the previous one */
+      const switchTo = (next) => {
+        if (next === active) return;
+        const prev = active;
+        if (next) setOpen(next, true);
+        if (prev) setOpen(prev, false);
+        active = next;
+        if (next && !reduceMotion.matches) holdCentered(next);
+      };
+
+      items.forEach((item) => {
+        const summary = item.querySelector('.faq-item__q');
+        if (!summary) return;
+        summary.addEventListener('click', (e) => {
+          if (reduceMotion.matches || typeof item.querySelector('.faq-item__body').animate !== 'function') return;
+          e.preventDefault();
+          stopHold();
+          lockUntil = performance.now() + 360;
+          if (item === active) {
+            setOpen(item, false);
+            active = null;
+          } else {
+            switchTo(item);
           }
-
-          const from = opening ? 0 : body.getBoundingClientRect().height;
-          if (opening) item.open = true;
-          const to = opening ? body.scrollHeight : 0;
-          body.style.overflow = 'hidden';
-
-          const anim = body.animate(
-            [
-              { height: from + 'px', opacity: opening ? 0 : 1 },
-              { height: to + 'px', opacity: opening ? 1 : 0 },
-            ],
-            { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' },
-          );
-          running = anim;
-
-          anim.finished.then(
-            () => {
-              if (running !== anim) return;
-              running = null;
-              if (!opening) item.open = false;
-              body.style.overflow = '';
-              body.style.height = '';
-              body.style.opacity = '';
-            },
-            () => {},
-          );
         });
+      });
+
+      /* Scroll spy: the question closest to the vertical centre of the frame opens; the rest close */
+      const drift = () => {
+        if (!section || reduceMotion.matches) return;
+        const y = window.scrollY - section.offsetTop + (window.innerHeight || 0) / 2;
+        section.style.setProperty('--faq-y', Math.round(y) + 'px');
+      };
+
+      const syncToCenter = () => {
+        ticking = false;
+        drift();
+        if (!section || performance.now() < lockUntil) return;
+        const center = (window.innerHeight || document.documentElement.clientHeight) / 2;
+        const sec = section.getBoundingClientRect();
+        if (sec.top > center || sec.bottom < center) return;
+
+        let target = null;
+        let best = Infinity;
+        items.forEach((item) => {
+          const q = item.querySelector('.faq-item__q');
+          if (!q) return;
+          const r = q.getBoundingClientRect();
+          const d = Math.abs((r.top + r.bottom) / 2 - center);
+          if (d < best) { best = d; target = item; }
+        });
+        if (!target || target === active) return;
+        switchTo(target);
+        lockUntil = performance.now() + 360;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(syncToCenter);
+      }, { passive: true });
+      requestAnimationFrame(() => {
+        drift();
+        syncToCenter();
+      });
+    })();
+  </script>
+  <script>
+    /* Launch updates popup */
+    (() => {
+      const dialog = document.querySelector('[data-updates-dialog]');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      const openers = document.querySelectorAll('[data-updates-open]');
+      const closeBtn = dialog.querySelector('[data-updates-close]');
+      const form = dialog.querySelector('[data-updates-form]');
+      const field = dialog.querySelector('input[type="email"]');
+      const status = dialog.querySelector('[data-updates-status]');
+
+      const setStatus = (message, state) => {
+        status.textContent = message;
+        if (state) status.dataset.state = state;
+        else delete status.dataset.state;
+      };
+
+      openers.forEach((el) => {
+        el.addEventListener('click', () => {
+          if (!dialog.open) dialog.showModal();
+          field.focus();
+        });
+      });
+
+      closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const value = (field.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+          field.setAttribute('aria-invalid', 'true');
+          setStatus('Enter a valid email address, like you@example.com.', 'error');
+          field.focus();
+          return;
+        }
+        field.removeAttribute('aria-invalid');
+        setStatus("Thanks. We'll email you when the app launches.", 'ok');
+        form.reset();
+      });
+
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') {
+          field.removeAttribute('aria-invalid');
+          setStatus('', '');
+        }
       });
     })();
   </script>
