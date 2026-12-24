@@ -4763,8 +4763,6 @@
       gap: clamp(10px, 1.1vw, 14px);
       min-height: clamp(360px, 33vw, 460px);
       margin: clamp(14px, 1.7vw, 22px);
-      perspective: 1400px;
-      perspective-origin: 50% 50%;
     }
 
     .about__panel {
@@ -4781,11 +4779,9 @@
       font: inherit;
       text-align: left;
       appearance: none;
-      transform-style: preserve-3d;
-      transform-origin: center center;
-      transform: rotateY(0deg);
+      contain: paint;
       box-shadow: 0 14px 28px -22px rgba(8, 29, 57, 0.65);
-      transition: flex-grow 620ms var(--ease), transform 620ms var(--ease), box-shadow 620ms var(--ease);
+      transition: flex-grow 700ms cubic-bezier(0.22, 1, 0.36, 1);
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -4798,21 +4794,20 @@
 
     .about__panel-media {
       position: absolute;
-      top: 50%;
-      left: 50%;
+      inset: 0;
       z-index: 0;
-      width: 128%;
-      height: 100%;
-      transform: translate(-50%, -50%) scale(1.03);
-      transition: transform 700ms var(--ease), filter 620ms var(--ease);
-      will-change: transform, filter;
+      overflow: hidden;
     }
 
     .about__panel-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 32%;
+      object-position: 50% 34%;
+      transform: scale(1.02);
+      backface-visibility: hidden;
+      will-change: transform;
+      transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .about__panel-shade {
@@ -4832,7 +4827,7 @@
       pointer-events: none;
       background: #081D39;
       opacity: 0;
-      transition: opacity 620ms var(--ease);
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .about__panel-label {
@@ -4878,11 +4873,8 @@
       box-shadow: 0 24px 44px -26px rgba(8, 29, 57, 0.72);
     }
 
-    .about__shell[data-active="0"] .about__panel:nth-child(2) { transform: rotateY(-6deg); }
-    .about__shell[data-active="1"] .about__panel:nth-child(1) { transform: rotateY(6deg); }
-
     .about__shell[data-active="0"] .about__panel:nth-child(2)::after,
-    .about__shell[data-active="1"] .about__panel:nth-child(1)::after { opacity: 0.3; }
+    .about__shell[data-active="1"] .about__panel:nth-child(1)::after { opacity: 0.28; }
 
     .js .about__panel.is-active .about__panel-label {
       opacity: 1;
@@ -4890,18 +4882,10 @@
       transition-delay: 100ms;
     }
 
-    .about__shell[data-active="0"] .about__panel:nth-child(1) .about__panel-media,
-    .about__shell[data-active="1"] .about__panel:nth-child(2) .about__panel-media {
-      transform: translate(-50%, -50%) scale(1.06);
+    .about__shell[data-active="0"] .about__panel:nth-child(1) .about__panel-media img,
+    .about__shell[data-active="1"] .about__panel:nth-child(2) .about__panel-media img {
+      transform: scale(1.075);
     }
-
-    .about__shell[data-active="0"] .about__panel:nth-child(2) .about__panel-media,
-    .about__shell[data-active="1"] .about__panel:nth-child(1) .about__panel-media {
-      filter: grayscale(1);
-      transform: translate(-50%, -50%) scale(1.03) translateX(3%);
-    }
-
-    .about__shell[data-active="0"] .about__panel:nth-child(2) .about__panel-media { transform: translate(-50%, -50%) scale(1.03) translateX(-3%); }
 
     @media (max-width: 900px) {
       .about__shell {
@@ -4933,11 +4917,221 @@
     @media (prefers-reduced-motion: reduce) {
       .js .about__detail,
       .about__panel,
-      .about__panel-media,
+      .about__panel-media img,
       .about__panel::after,
       .js .about__panel-label,
       .about__link svg { transition: none; }
-      .about__shell[data-active] .about__panel { transform: none !important; }
+    }
+
+    /* ---------- FAQ (#faq): questions as outgoing bubbles, answers as replies from the app logo ---------- */
+    .faq {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(56px, 6vw, 88px) 0 clamp(64px, 7vw, 104px);
+      background:
+        radial-gradient(52% 42% at 92% 2%, rgba(20, 75, 148, 0.075), transparent 72%),
+        radial-gradient(42% 36% at 0% 100%, rgba(240, 99, 33, 0.055), transparent 74%),
+        var(--paper);
+      scroll-margin-top: 88px;
+    }
+
+    .faq__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      align-items: start;
+      gap: clamp(28px, 4.5vw, 76px);
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    .faq__title {
+      margin: 0 0 clamp(14px, 1.6vw, 20px);
+      color: var(--navy);
+      font-size: clamp(2.125rem, 1.45rem + 2.35vw, 3.375rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.034em;
+      text-wrap: balance;
+    }
+
+    .faq__title em {
+      display: block;
+      color: var(--blue);
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.018em;
+    }
+
+    .faq__lead {
+      max-width: 32ch;
+      margin: 0;
+      color: var(--slate);
+      font-size: clamp(0.9375rem, 0.92rem + 0.18vw, 1.0625rem);
+      line-height: 1.68;
+      text-wrap: pretty;
+    }
+
+    .faq__list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.2vw, 14px);
+      min-width: 0;
+    }
+
+    .faq-item { min-width: 0; }
+
+    .faq-item__q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(12px, 1.4vw, 18px);
+      width: fit-content;
+      max-width: 100%;
+      margin-left: auto;
+      padding: clamp(10px, 1.1vw, 13px) clamp(12px, 1.3vw, 16px) clamp(10px, 1.1vw, 13px) clamp(16px, 1.7vw, 20px);
+      border: 1px solid rgba(20, 75, 148, 0.14);
+      border-radius: 18px 18px 6px 18px;
+      background: #fff;
+      color: var(--navy);
+      font-size: clamp(0.9375rem, 0.92rem + 0.16vw, 1.0625rem);
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: -0.008em;
+      list-style: none;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -16px rgba(12, 39, 72, 0.35);
+      transition: background-color 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease), box-shadow 240ms var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .faq-item__q::-webkit-details-marker { display: none; }
+
+    .faq-item__q:hover {
+      border-color: rgba(20, 75, 148, 0.32);
+      box-shadow: 0 10px 22px -16px rgba(12, 39, 72, 0.45);
+    }
+
+    .faq-item__q:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .faq-item__icon {
+      position: relative;
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(20, 75, 148, 0.08);
+      color: var(--blue);
+      transition: background-color 240ms var(--ease), color 240ms var(--ease);
+    }
+
+    .faq-item__icon::before,
+    .faq-item__icon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 1.6px;
+      border-radius: 2px;
+      background: currentColor;
+      transform: translate(-50%, -50%);
+      transition: transform 240ms var(--ease);
+    }
+
+    .faq-item__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+    .faq-item[open] .faq-item__q {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 14px 26px -18px rgba(20, 75, 148, 0.6);
+    }
+
+    .faq-item[open] .faq-item__q:hover { background: var(--blue); }
+
+    .faq-item[open] .faq-item__q:focus-visible { outline-color: var(--orange); }
+
+    .faq-item[open] .faq-item__icon {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFD3B5;
+    }
+
+    .faq-item[open] .faq-item__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+    .faq-item__body { overflow: visible; }
+
+    .faq-item__answer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 0 6px;
+    }
+
+    .faq-item__avatar {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: 0 10px 20px -12px rgba(8, 29, 57, 0.55), 0 0 0 1px rgba(20, 75, 148, 0.08);
+    }
+
+    .faq-item__bubble {
+      min-width: 0;
+      max-width: 540px;
+      padding: clamp(12px, 1.3vw, 16px) clamp(14px, 1.5vw, 19px);
+      border: 1px solid rgba(20, 75, 148, 0.1);
+      border-radius: 5px 18px 18px 18px;
+      background: #fff;
+      color: var(--slate);
+      font-size: clamp(0.875rem, 0.86rem + 0.14vw, 0.9375rem);
+      line-height: 1.66;
+      box-shadow: 0 14px 28px -22px rgba(12, 39, 72, 0.42);
+    }
+
+    .faq-item__bubble p { margin: 0; }
+
+    @media (min-width: 1024px) {
+      .faq__heading {
+        position: sticky;
+        top: 104px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .faq__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 34px);
+        max-width: 680px;
+      }
+      .faq__lead { max-width: 44ch; }
+    }
+
+    @media (max-width: 560px) {
+      .faq { padding: clamp(44px, 10vw, 60px) 0 clamp(52px, 12vw, 72px); }
+      .faq__list { gap: 10px; }
+      .faq-item__q {
+        padding: 10px 11px 10px 15px;
+        gap: 10px;
+        font-size: 0.9375rem;
+      }
+      .faq-item__icon { width: 22px; height: 22px; }
+      .faq-item__answer { gap: 8px; padding-top: 10px; }
+      .faq-item__avatar { width: 34px; height: 34px; border-radius: 10px; }
+      .faq-item__bubble { border-radius: 5px 15px 15px 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item__q,
+      .faq-item__icon,
+      .faq-item__icon::before,
+      .faq-item__icon::after { transition: none; }
     }
   </style>
 
@@ -6039,6 +6233,170 @@
                 <span class="about__panel-name">Pratik R. Vora</span>
               </span>
             </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (#faq): questions as outgoing bubbles, answers as replies from the TVAM Money app logo -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq__grid">
+          <header class="faq__heading">
+            <h2 class="faq__title" id="faq-title">Questions <em>worth asking</em></h2>
+            <p class="faq__lead">Short answers to what people ask us most. Open any question to read our reply.</p>
+          </header>
+
+          <div class="faq__list">
+            <details class="faq-item" open>
+              <summary class="faq-item__q">
+                <span>What is TVAM Money?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>TVAM Money is the investing platform of Ara Financial Services Pvt. Ltd., an AMFI-registered Mutual Fund Distributor. It is built around a simple idea: a return figure is only one part of a decision, so look at it beside your goal, your time, your costs and your risk. The calculators and explanations are free to use now; the app is in development.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>How is it related to Ara Financial Services?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>TVAM Money is the investing platform of Ara Financial Services Pvt. Ltd., an AMFI-registered Mutual Fund Distributor (ARN-76035). TVAM Money has its own name, design and approach. Ara is the registered firm behind it and the distributor responsible for it. You will see Ara named in the regulatory line, in the About section and in the footer.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>Does TVAM Money give personal fund recommendations?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>No. TVAM Money does not offer personalised portfolio reviews or pick products for you. Any guidance is about the mutual fund schemes we distribute and whether they fit your goal, your time horizon and your comfort with risk. It is not a recommendation to buy any other product.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>How is Ara paid?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>Ara Financial Services distributes regular plans of mutual fund schemes and receives commission from the fund houses for that distribution. The commission is built into a regular plan's expense ratio &mdash; the yearly fee a fund takes from your money, reflected in its NAV. Direct plans carry a lower expense ratio and are bought without a distributor.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>What is the difference between direct and regular plans?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>Every mutual fund scheme offers both. A regular plan's expense ratio includes the fund house's fee and a distributor commission. A direct plan is bought straight from the fund house without a distributor, so its expense ratio is lower. Over a long time, a lower yearly fee leaves more of your money invested. The right choice depends on whether you want guidance and what it is worth to you.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>Can I count on fixed returns?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>No. Mutual fund investments are subject to market risks, and the value of your investment can go up or down. Past performance does not promise future returns. The figures our calculators show are illustrations based on the amounts, time and rates you enter &mdash; not forecasts or promises. Read all scheme-related documents carefully.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>How accurate are the calculator results?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>The calculators apply standard compound growth formulas to the figures you enter. They assume a steady annual return, which real markets do not provide, and they leave out tax, exit load and other costs. A result is an illustration of how the numbers relate, not a prediction. Change the return, time horizon or amount and watch how much the answer moves.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>Do I need an account to use the calculators?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>No. All three calculators work without an account, an email address or a phone number. Nothing you type is sent to us or stored; the calculation happens in your browser. Reset puts the sample figures back whenever you want to start again.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>When will the TVAM Money app launch?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>We have not announced a launch date. The TVAM Money app is in development, and we would rather share a date once it is firm. Until then, the calculators and explanations on this site are here to use without registering. Any launch announcement will appear on this page first.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>Do I have to share my email?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>We do not ask for your email on this site today, and the calculators do not need it. If we add an optional email feature, it will be off by default and explained in our privacy notice first. We would use your address only for what you asked for, such as sending an estimate, and never add you to a mailing list without consent.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -7620,8 +7978,9 @@
       });
 
       shell.addEventListener('pointerleave', (e) => {
-        if (e.pointerType === 'touch' || !finePointer.matches || pinned) return;
-        if (!shell.contains(document.activeElement)) render(null);
+        if (e.pointerType === 'touch' || !finePointer.matches) return;
+        pinned = false;
+        render(null);
       });
 
       shell.addEventListener('focusout', (e) => {
@@ -7654,6 +8013,62 @@
       });
 
       render(null);
+    })();
+  </script>
+
+  <script>
+    /* FAQ accordion: native details, animated height when motion is allowed */
+    (() => {
+      const items = [...document.querySelectorAll('.faq-item')];
+      if (!items.length) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      items.forEach((item) => {
+        const summary = item.querySelector('.faq-item__q');
+        const body = item.querySelector('.faq-item__body');
+        if (!summary || !body) return;
+        let running = null;
+
+        summary.addEventListener('click', (e) => {
+          if (reduceMotion.matches || typeof body.animate !== 'function') return;
+          e.preventDefault();
+          const opening = !item.open;
+
+          if (running) {
+            running.cancel();
+            running = null;
+            body.style.overflow = '';
+            body.style.height = '';
+            body.style.opacity = '';
+          }
+
+          const from = opening ? 0 : body.getBoundingClientRect().height;
+          if (opening) item.open = true;
+          const to = opening ? body.scrollHeight : 0;
+          body.style.overflow = 'hidden';
+
+          const anim = body.animate(
+            [
+              { height: from + 'px', opacity: opening ? 0 : 1 },
+              { height: to + 'px', opacity: opening ? 1 : 0 },
+            ],
+            { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' },
+          );
+          running = anim;
+
+          anim.finished.then(
+            () => {
+              if (running !== anim) return;
+              running = null;
+              if (!opening) item.open = false;
+              body.style.overflow = '';
+              body.style.height = '';
+              body.style.opacity = '';
+            },
+            () => {},
+          );
+        });
+      });
     })();
   </script>
 </body>
