@@ -4299,6 +4299,23 @@
       transition-timing-function: linear;
     }
 
+    /* Image and text panel drift a few pixels apart while the card tilts */
+    .js .testimonial__photo-wrap {
+      transform: translate3d(calc(var(--px, 0) * 4px), calc(var(--py, 0) * 3px), 0);
+      transition: transform 420ms var(--ease);
+    }
+
+    .js .testimonial__panel {
+      transform: translate3d(calc(var(--px, 0) * -2px), calc(var(--py, 0) * -1.5px), 0);
+      transition: transform 420ms var(--ease);
+    }
+
+    .js .testimonial__card.is-tilting .testimonial__photo-wrap,
+    .js .testimonial__card.is-tilting .testimonial__panel {
+      transition-duration: 90ms;
+      transition-timing-function: linear;
+    }
+
     .testimonial__photo-wrap {
       position: relative;
       z-index: 2;
@@ -4318,6 +4335,7 @@
       right: 24%;
       border-radius: clamp(18px, 2vw, 26px);
       background: #081D39;
+      box-shadow: 0 8px 12px -10px rgba(8, 29, 57, 0.38);
     }
 
     /* Coral dot grid tucked at the portrait's lower-left corner */
@@ -4344,7 +4362,9 @@
       background:
         linear-gradient(155deg, #EAF2FA 0%, #CBDFF2 100%) padding-box,
         linear-gradient(135deg, #FFD3B5 0%, var(--orange) 30%, #FFE4D1 52%, var(--orange) 74%, #B8450F 100%) border-box;
-      box-shadow: 0 24px 46px -30px rgba(12, 39, 72, 0.55);
+      box-shadow:
+        0 6px 10px -8px rgba(12, 39, 72, 0.24),
+        0 20px 38px -30px rgba(12, 39, 72, 0.42);
     }
 
     .testimonial__portrait img {
@@ -4359,7 +4379,7 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(110% 110% at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 58%);
+      background: radial-gradient(110% 110% at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%);
       opacity: var(--glare-o, 0);
       transition: opacity 320ms var(--ease);
     }
@@ -4397,7 +4417,7 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(70% 90% at var(--glare-x, 50%) var(--glare-y, 50%), rgba(221, 232, 247, 0.13), transparent 64%);
+      background: radial-gradient(70% 90% at var(--glare-x, 50%) var(--glare-y, 50%), rgba(221, 232, 247, 0.09), transparent 64%);
       opacity: var(--glare-o, 0);
       transition: opacity 320ms var(--ease);
     }
@@ -4552,7 +4572,9 @@
 
     @media (prefers-reduced-motion: reduce) {
       .js .testimonial__track { transition: none; }
-      .js .testimonial__card {
+      .js .testimonial__card,
+      .js .testimonial__photo-wrap,
+      .js .testimonial__panel {
         transform: none;
         transition: none;
       }
@@ -7046,6 +7068,8 @@
         card.style.removeProperty('--tilt-rx');
         card.style.removeProperty('--tilt-ry');
         card.style.removeProperty('--tilt-scale');
+        card.style.removeProperty('--px');
+        card.style.removeProperty('--py');
         card.style.removeProperty('--glare-x');
         card.style.removeProperty('--glare-y');
         card.style.removeProperty('--glare-o');
@@ -7075,9 +7099,11 @@
           }
           const x = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
           const y = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
-          card.style.setProperty('--tilt-rx', ((0.5 - y) * 12).toFixed(2) + 'deg');
-          card.style.setProperty('--tilt-ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
-          card.style.setProperty('--tilt-scale', '1.015');
+          card.style.setProperty('--tilt-rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-scale', '1.006');
+          card.style.setProperty('--px', (x * 2 - 1).toFixed(3));
+          card.style.setProperty('--py', (y * 2 - 1).toFixed(3));
           card.style.setProperty('--glare-x', (x * 100).toFixed(1) + '%');
           card.style.setProperty('--glare-y', (y * 100).toFixed(1) + '%');
           card.style.setProperty('--glare-o', '1');
