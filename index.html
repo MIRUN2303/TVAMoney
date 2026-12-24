@@ -4183,7 +4183,7 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding: clamp(24px, 3.5vw, 52px) 0 clamp(72px, 8vw, 112px);
+      padding: clamp(16px, 2vw, 28px) 0 clamp(44px, 5vw, 64px);
       background-color: var(--paper);
       background-image:
         radial-gradient(circle at 1px 1px, rgba(20, 75, 148, 0.14) 1.1px, transparent 1.6px),
@@ -4194,7 +4194,7 @@
 
     .testimonial__head {
       max-width: 660px;
-      margin: 0 auto clamp(28px, 3.6vw, 46px);
+      margin: 0 auto clamp(16px, 2vw, 26px);
       text-align: center;
     }
 
@@ -4232,6 +4232,7 @@
     }
 
     .testimonial__viewport {
+      position: relative;
       overflow: hidden;
       border-radius: clamp(24px, 2.6vw, 34px);
     }
@@ -4256,6 +4257,8 @@
     }
 
     .js .testimonial__track {
+      position: relative;
+      z-index: 1;
       display: flex;
       gap: 0;
       transition: transform 560ms var(--ease);
@@ -4266,8 +4269,24 @@
     .js .testimonial__slide {
       flex: 0 0 100%;
       display: flex;
-      padding: clamp(30px, 3.4vw, 46px) clamp(14px, 2.6vw, 36px) clamp(30px, 3.4vw, 46px) clamp(58px, 6vw, 84px);
+      padding: clamp(20px, 2.2vw, 28px) clamp(14px, 2.6vw, 36px) clamp(20px, 2.2vw, 28px) clamp(58px, 6vw, 84px);
       perspective: 1200px;
+    }
+
+    /* Fixed coral dot grid: stays anchored at the lower-left of the stage while slides move */
+    .testimonial__spark { display: none; }
+
+    .js .testimonial__spark {
+      display: block;
+      position: absolute;
+      z-index: 0;
+      left: calc(clamp(58px, 6vw, 84px) + clamp(-56px, -4.2vw, -36px));
+      bottom: clamp(14px, 1.6vw, 20px);
+      width: 66px;
+      height: 60px;
+      background-image: radial-gradient(circle, rgba(240, 99, 33, 0.75) 1.7px, transparent 2.1px);
+      background-size: 13px 13px;
+      pointer-events: none;
     }
 
     .testimonial__card {
@@ -4336,20 +4355,6 @@
       border-radius: clamp(18px, 2vw, 26px);
       background: #081D39;
       box-shadow: 0 8px 12px -10px rgba(8, 29, 57, 0.38);
-    }
-
-    /* Coral dot grid tucked at the portrait's lower-left corner */
-    .testimonial__photo-wrap::after {
-      content: '';
-      position: absolute;
-      z-index: 0;
-      left: clamp(-56px, -4.2vw, -36px);
-      bottom: calc(-1 * clamp(12px, 1.4vw, 18px));
-      width: 66px;
-      height: 60px;
-      background-image: radial-gradient(circle, rgba(240, 99, 33, 0.75) 1.7px, transparent 2.1px);
-      background-size: 13px 13px;
-      pointer-events: none;
     }
 
     .testimonial__portrait {
@@ -4467,7 +4472,7 @@
       align-items: center;
       justify-content: center;
       gap: clamp(12px, 1.6vw, 18px);
-      margin-top: clamp(6px, 1vw, 12px);
+      margin-top: clamp(4px, 0.7vw, 9px);
     }
 
     .js .testimonial__controls { display: flex; }
@@ -4530,7 +4535,16 @@
       .testimonial__slide { padding: 0 8px 0 44px; }
 
       .js .testimonial__slide {
-        padding: clamp(26px, 6vw, 34px) clamp(8px, 2.6vw, 16px) clamp(26px, 6vw, 34px) clamp(44px, 9vw, 62px);
+        padding: clamp(14px, 3.5vw, 20px) clamp(8px, 2.6vw, 16px) clamp(14px, 3.5vw, 20px) clamp(44px, 9vw, 62px);
+      }
+
+      .js .testimonial__spark {
+        left: calc(clamp(44px, 9vw, 62px) + clamp(14px, 5vw, 34px) + clamp(-42px, -9vw, -28px));
+        bottom: auto;
+        top: calc(clamp(164.6px, 47.35vw, 214.2px) + clamp(14px, 3.5vw, 20px) - 36px);
+        width: 54px;
+        height: 48px;
+        background-size: 11px 11px;
       }
 
       .testimonial__card {
@@ -4554,14 +4568,6 @@
         right: 22%;
       }
 
-      .testimonial__photo-wrap::after {
-        left: clamp(-42px, -9vw, -28px);
-        bottom: -12px;
-        width: 54px;
-        height: 48px;
-        background-size: 11px 11px;
-      }
-
       .testimonial__panel {
         grid-column: 1;
         grid-row: 2;
@@ -4582,6 +4588,356 @@
       .testimonial__panel::after { display: none; }
       .testimonial__nav,
       .testimonial__dot { transition: none; }
+    }
+
+    /* ---------- About / platform intro (#about) ---------- */
+    .about {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(36px, 4.4vw, 60px) 0 clamp(56px, 6.5vw, 88px);
+      background:
+        radial-gradient(46% 38% at 50% 0%, rgba(20, 75, 148, 0.055), transparent 72%),
+        var(--white);
+      scroll-margin-top: 88px;
+    }
+
+    .about__shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: stretch;
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: clamp(24px, 3vw, 38px);
+      background: var(--paper);
+      box-shadow: 0 34px 60px -46px rgba(12, 39, 72, 0.48);
+    }
+
+    /* Left: solid navy editorial panel. Right: portraits on paper. */
+    .about__details {
+      display: grid;
+      align-content: center;
+      min-width: 0;
+      padding: clamp(24px, 3.2vw, 42px);
+      background: var(--navy);
+      color: var(--on-dark);
+    }
+
+    /* Intro and person details share one cell and cross-fade, so the gallery never shifts */
+    .about__detail { min-width: 0; }
+
+    html:not(.js) .about__detail + .about__detail {
+      margin-top: clamp(18px, 2vw, 26px);
+      padding-top: clamp(18px, 2vw, 26px);
+      border-top: 1px solid rgba(221, 232, 247, 0.18);
+    }
+
+    .js .about__detail {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 300ms var(--ease), transform 300ms var(--ease), visibility 0s linear 300ms;
+    }
+
+    .js .about__detail.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 360ms var(--ease) 40ms, transform 360ms var(--ease) 40ms, visibility 0s;
+    }
+
+    .about__title {
+      margin: 0 0 clamp(14px, 1.5vw, 20px);
+      color: #fff;
+      font-size: clamp(1.875rem, 1.35rem + 1.75vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+    }
+
+    .about__lead {
+      margin: 0;
+      max-width: 42ch;
+      color: var(--on-dark);
+      font-size: clamp(0.9375rem, 0.92rem + 0.16vw, 1.0625rem);
+      line-height: 1.68;
+      text-wrap: pretty;
+    }
+
+    .about__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      margin-top: clamp(6px, 0.8vw, 10px);
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+
+    .about__link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 220ms var(--ease);
+    }
+
+    .about__link:hover { color: #FFD3B5; text-decoration-thickness: 2.5px; }
+    .about__link:hover svg { transform: translate(2px, -2px); }
+
+    .about__detail a:focus-visible,
+    .about__back:focus-visible {
+      outline: 3px solid #FFD3B5;
+      outline-offset: 3px;
+    }
+
+    .about__name {
+      margin: 0 0 4px;
+      color: #fff;
+      font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.375rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
+    }
+
+    .about__role {
+      margin: 0 0 clamp(14px, 1.6vw, 20px);
+      color: #FFD3B5;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .about__bio {
+      margin: 0;
+      max-width: 46ch;
+      color: var(--on-dark);
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      line-height: 1.68;
+      text-wrap: pretty;
+    }
+
+    .about__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 22px;
+      margin-top: clamp(8px, 1vw, 14px);
+    }
+
+    .about__actions .about__link { margin-top: 0; }
+
+    .about__back {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--on-dark-muted);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .js .about__back { display: inline-flex; }
+
+    .about__back:hover { color: #fff; text-decoration-thickness: 2.5px; }
+
+    /* AccordionGallery-style panels: hover/focus expands one portrait and the other folds away */
+    .about__gallery {
+      display: flex;
+      gap: clamp(10px, 1.1vw, 14px);
+      min-height: clamp(360px, 33vw, 460px);
+      margin: clamp(14px, 1.7vw, 22px);
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+    }
+
+    .about__panel {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: clamp(18px, 1.8vw, 24px);
+      overflow: hidden;
+      background: #0A1D3A;
+      color: #fff;
+      font: inherit;
+      text-align: left;
+      appearance: none;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transform: rotateY(0deg);
+      box-shadow: 0 14px 28px -22px rgba(8, 29, 57, 0.65);
+      transition: flex-grow 620ms var(--ease), transform 620ms var(--ease), box-shadow 620ms var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .js .about__panel { cursor: pointer; }
+
+    .about__panel:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .about__panel-media {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 0;
+      width: 128%;
+      height: 100%;
+      transform: translate(-50%, -50%) scale(1.03);
+      transition: transform 700ms var(--ease), filter 620ms var(--ease);
+      will-change: transform, filter;
+    }
+
+    .about__panel-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 32%;
+    }
+
+    .about__panel-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 29, 57, 0) 42%, rgba(8, 29, 57, 0.78) 100%);
+    }
+
+    .about__panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: #081D39;
+      opacity: 0;
+      transition: opacity 620ms var(--ease);
+    }
+
+    .about__panel-label {
+      position: absolute;
+      left: clamp(14px, 1.5vw, 20px);
+      right: clamp(12px, 1.4vw, 18px);
+      bottom: clamp(16px, 1.8vw, 22px);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .js .about__panel-label {
+      opacity: 0;
+      transform: translateX(-14px);
+      transition: opacity 320ms var(--ease), transform 420ms var(--ease);
+    }
+
+    .about__panel-bar {
+      flex: 0 0 auto;
+      width: 3px;
+      height: 26px;
+      border-radius: 3px;
+      background: var(--orange);
+    }
+
+    .about__panel-name {
+      color: #fff;
+      font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+      font-weight: 700;
+      line-height: 1.25;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .about__shell[data-active="0"] .about__panel:nth-child(1),
+    .about__shell[data-active="1"] .about__panel:nth-child(2) {
+      flex-grow: 2.1;
+      box-shadow: 0 24px 44px -26px rgba(8, 29, 57, 0.72);
+    }
+
+    .about__shell[data-active="0"] .about__panel:nth-child(2) { transform: rotateY(-6deg); }
+    .about__shell[data-active="1"] .about__panel:nth-child(1) { transform: rotateY(6deg); }
+
+    .about__shell[data-active="0"] .about__panel:nth-child(2)::after,
+    .about__shell[data-active="1"] .about__panel:nth-child(1)::after { opacity: 0.3; }
+
+    .js .about__panel.is-active .about__panel-label {
+      opacity: 1;
+      transform: none;
+      transition-delay: 100ms;
+    }
+
+    .about__shell[data-active="0"] .about__panel:nth-child(1) .about__panel-media,
+    .about__shell[data-active="1"] .about__panel:nth-child(2) .about__panel-media {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .about__shell[data-active="0"] .about__panel:nth-child(2) .about__panel-media,
+    .about__shell[data-active="1"] .about__panel:nth-child(1) .about__panel-media {
+      filter: grayscale(1);
+      transform: translate(-50%, -50%) scale(1.03) translateX(3%);
+    }
+
+    .about__shell[data-active="0"] .about__panel:nth-child(2) .about__panel-media { transform: translate(-50%, -50%) scale(1.03) translateX(-3%); }
+
+    @media (max-width: 900px) {
+      .about__shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        max-width: 640px;
+      }
+      .about__details {
+        padding: clamp(22px, 4vw, 32px);
+      }
+      .about__gallery {
+        order: -1;
+        min-height: clamp(280px, 44vw, 360px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .about__gallery {
+        gap: 10px;
+        margin: 12px;
+        min-height: clamp(230px, 60vw, 310px);
+      }
+      .about__panel { border-radius: 16px; }
+      .about__panel-label { left: 12px; right: 10px; bottom: 12px; gap: 8px; }
+      .about__panel-bar { height: 20px; }
+      .about__panel-name { font-size: 0.875rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .about__detail,
+      .about__panel,
+      .about__panel-media,
+      .about__panel::after,
+      .js .about__panel-label,
+      .about__link svg { transition: none; }
+      .about__shell[data-active] .about__panel { transform: none !important; }
     }
   </style>
 
@@ -5599,6 +5955,7 @@
                 </figure>
               </li>
             </ul>
+            <span class="testimonial__spark" aria-hidden="true"></span>
           </div>
 
           <div class="testimonial__controls">
@@ -5608,6 +5965,79 @@
             <div class="testimonial__dots" data-testimonial-dots role="tablist" aria-label="Testimonial slides"></div>
             <button class="testimonial__nav testimonial__nav--next" type="button" data-testimonial-next aria-label="Next testimonial">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About (#about): platform intro with the two Ara Financial Services people -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__shell" data-about>
+          <div class="about__details">
+            <div class="about__detail is-active" id="about-intro" data-about-detail>
+              <h2 class="about__title" id="about-title">A new platform from Ara Financial Services</h2>
+              <p class="about__lead">TVAM Money is the investing platform of Ara Financial Services Pvt. Ltd., an AMFI-registered Mutual Fund Distributor (ARN-76035). The platform has its own name and approach; Ara is the registered firm responsible for it.</p>
+              <div class="about__actions">
+                <a class="about__link" href="https://arafinserv.com" target="_blank" rel="noopener noreferrer">
+                  arafinserv.com
+                  <span class="sr-only">(opens in a new tab)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="about__detail" id="about-shreedhara" data-about-detail aria-hidden="true">
+              <h3 class="about__name">Shreedhara R. Bhat</h3>
+              <p class="about__role">Founder &amp; Managing Director</p>
+              <p class="about__bio">From a farming family in Udupi, Shreedhara began his career as a department-store counter salesman. He later worked in banking sales and customer service before founding Ara Financial Services.</p>
+              <div class="about__actions">
+                <a class="about__link" href="https://www.linkedin.com/in/shreedharabhat/" target="_blank" rel="noopener noreferrer">
+                  LinkedIn profile
+                  <span class="sr-only">of Shreedhara R. Bhat (opens in a new tab)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+                </a>
+                <button class="about__back" type="button" data-about-back>Back to overview</button>
+              </div>
+            </div>
+
+            <div class="about__detail" id="about-pratik" data-about-detail aria-hidden="true">
+              <h3 class="about__name">Pratik R. Vora</h3>
+              <p class="about__role">Associate Partner</p>
+              <p class="about__bio">Pratik holds an MBA from IBS Bengaluru and has worked in banking across sales, service, operations and client relationships. He is certified by FPSB India.</p>
+              <div class="about__actions">
+                <a class="about__link" href="https://www.linkedin.com/in/pratikvora/" target="_blank" rel="noopener noreferrer">
+                  LinkedIn profile
+                  <span class="sr-only">of Pratik R. Vora (opens in a new tab)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+                </a>
+                <button class="about__back" type="button" data-about-back>Back to overview</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__gallery" data-about-gallery>
+            <button class="about__panel" type="button" data-about-panel="0" aria-controls="about-shreedhara" aria-expanded="false">
+              <span class="about__panel-media" aria-hidden="true">
+                <img src="assets/team/shreedhara-bhat.webp" width="720" height="900" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="about__panel-shade" aria-hidden="true"></span>
+              <span class="about__panel-label">
+                <span class="about__panel-bar" aria-hidden="true"></span>
+                <span class="about__panel-name">Shreedhara R. Bhat</span>
+              </span>
+            </button>
+
+            <button class="about__panel" type="button" data-about-panel="1" aria-controls="about-pratik" aria-expanded="false">
+              <span class="about__panel-media" aria-hidden="true">
+                <img src="assets/team/pratik-vora.webp" width="720" height="900" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="about__panel-shade" aria-hidden="true"></span>
+              <span class="about__panel-label">
+                <span class="about__panel-bar" aria-hidden="true"></span>
+                <span class="about__panel-name">Pratik R. Vora</span>
+              </span>
             </button>
           </div>
         </div>
@@ -7141,6 +7571,89 @@
       track.getBoundingClientRect();
       track.classList.remove('is-snapping');
       sync();
+    })();
+  </script>
+
+  <script>
+    /* About accordion gallery: hovering or focusing a portrait swaps the left details; click pins it */
+    (() => {
+      const shell = document.querySelector('[data-about]');
+      if (!shell) return;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const panels = [...shell.querySelectorAll('[data-about-panel]')];
+      const details = [...shell.querySelectorAll('[data-about-detail]')];
+      let pinned = false;
+      let skipFocus = false;
+
+      const render = (active) => {
+        if (active == null) shell.removeAttribute('data-active');
+        else shell.setAttribute('data-active', String(active));
+        panels.forEach((panel, i) => {
+          const on = active === i;
+          panel.classList.toggle('is-active', on);
+          panel.setAttribute('aria-expanded', String(on));
+        });
+        details.forEach((detail, i) => {
+          const on = active == null ? i === 0 : i === active + 1;
+          detail.classList.toggle('is-active', on);
+          detail.setAttribute('aria-hidden', String(!on));
+        });
+      };
+
+      panels.forEach((panel, i) => {
+        panel.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch' || !finePointer.matches || pinned) return;
+          render(i);
+        });
+        panel.addEventListener('focus', () => {
+          if (!pinned && !skipFocus) render(i);
+        });
+        panel.addEventListener('click', () => {
+          if (pinned && shell.getAttribute('data-active') === String(i)) {
+            pinned = false;
+            render(null);
+          } else {
+            pinned = true;
+            render(i);
+          }
+        });
+      });
+
+      shell.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch' || !finePointer.matches || pinned) return;
+        if (!shell.contains(document.activeElement)) render(null);
+      });
+
+      shell.addEventListener('focusout', (e) => {
+        if (!pinned && !shell.contains(e.relatedTarget)) render(null);
+      });
+
+      /* Escape and clicking outside also return a pinned panel to the intro */
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !pinned) return;
+        pinned = false;
+        render(null);
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!pinned || shell.contains(e.target)) return;
+        pinned = false;
+        render(null);
+      });
+
+      shell.querySelectorAll('[data-about-back]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const active = shell.getAttribute('data-active');
+          pinned = false;
+          render(null);
+          if (active != null) {
+            skipFocus = true;
+            panels[Number(active)].focus();
+            skipFocus = false;
+          }
+        });
+      });
+
+      render(null);
     })();
   </script>
 </body>
