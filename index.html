@@ -6682,10 +6682,20 @@
 
             <span class="learn__hit" data-learn-hit aria-hidden="true"></span>
 
+            <button class="learn__sound" type="button" data-learn-sound aria-label="Unmute video">
+              <svg class="ico ico--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
+              <svg class="ico ico--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path></svg>
+            </button>
+
             <button class="learn__center" type="button" data-learn-play aria-label="Play video">
               <svg class="ico--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z"></path></svg>
               <svg class="ico--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2"></rect></svg>
             </button>
+
+            <div class="learn__cursor" data-learn-pill data-show="false" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
+              <span>Tap to unmute</span>
+            </div>
           </div>
 
           <div class="learn__panel" data-learn-panel>
@@ -8436,7 +8446,9 @@
         const stage = learn.querySelector('.learn__stage');
         const video = learn.querySelector('[data-learn-video]');
         const hit = learn.querySelector('[data-learn-hit]');
+        const soundBtn = learn.querySelector('[data-learn-sound]');
         const playBtn = learn.querySelector('[data-learn-play]');
+        const pill = learn.querySelector('[data-learn-pill]');
         const panel = learn.querySelector('[data-learn-panel]');
         const more = learn.querySelector('[data-learn-more]');
         const toggle = learn.querySelector('[data-learn-toggle]');
@@ -8448,6 +8460,7 @@
         const titleEl = learn.querySelector('[data-learn-title]');
         const excerpt = learn.querySelector('[data-learn-excerpt]');
         const moreIn = learn.querySelector('[data-learn-more-in]');
+        const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const clips = {
           film: {
@@ -8502,8 +8515,10 @@
         let inView = false;
         let loaded = false;
         let manualPaused = false;
+        let hovering = false;
+        let dismissed = false;
 
-        if (stage && video && hit && playBtn && panel) {
+        if (stage && video && hit && soundBtn && playBtn && pill && panel) {
           video.removeAttribute('controls');
           video.muted = true;
           if (source) source.src = clipSource(clips.film);
@@ -8515,11 +8530,19 @@
             video.load();
           };
 
+          const updatePill = () => {
+            const show = !video.paused && video.muted && !dismissed && (hovering || coarse.matches);
+            pill.dataset.show = show ? 'true' : 'false';
+          };
+
           const sync = () => {
             const paused = video.paused;
             learn.classList.toggle('is-paused', paused);
             learn.classList.toggle('is-playing', !paused);
+            learn.classList.toggle('is-muted', video.muted);
             playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+            soundBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+            updatePill();
           };
 
           const start = () => {
@@ -8527,6 +8550,12 @@
             if (video.ended) video.currentTime = 0;
             const p = video.play();
             if (p && p.catch) p.catch(() => {});
+          };
+
+          const unmute = () => {
+            video.muted = false;
+            dismissed = true;
+            sync();
           };
 
           const setPanelHeight = () => learn.style.setProperty('--learn-panel-h', panel.offsetHeight + 'px');
@@ -8561,11 +8590,13 @@
             setPanelHeight();
           };
 
-          /* Surface click: starts when paused, otherwise pauses */
+          /* Surface click: starts when paused, unmutes while playing muted, otherwise pauses */
           hit.addEventListener('click', () => {
             if (video.paused) {
               manualPaused = false;
               start();
+            } else if (video.muted && !dismissed) {
+              unmute();
             } else {
               manualPaused = true;
               video.pause();
@@ -8582,11 +8613,22 @@
             }
           });
 
+          soundBtn.addEventListener('click', () => {
+            if (video.muted) {
+              unmute();
+            } else {
+              video.muted = true;
+              sync();
+            }
+          });
+
           topicBtns.forEach((b) => b.addEventListener('click', () => select(b.dataset.learnTopic)));
 
           video.addEventListener('play', sync);
           video.addEventListener('pause', sync);
+          video.addEventListener('volumechange', sync);
           video.addEventListener('ended', sync);
+          if (coarse.addEventListener) coarse.addEventListener('change', sync);
 
           setPanelHeight();
           if ('ResizeObserver' in window) new ResizeObserver(setPanelHeight).observe(panel);
@@ -8613,6 +8655,50 @@
           } else {
             inView = true;
           }
+
+          /* "Tap to unmute" hint trails the cursor over the footage, never over the controls or description */
+          let tx = 0, ty = 0, cx = null, cy = null, raf = 0;
+          const paint = () => {
+            raf = 0;
+            if (cx === null) return;
+            if (reduceMotion.matches) {
+              cx = tx; cy = ty;
+            } else {
+              cx += (tx - cx) * 0.24;
+              cy += (ty - cy) * 0.24;
+              if (Math.abs(tx - cx) < 0.4 && Math.abs(ty - cy) < 0.4) { cx = tx; cy = ty; }
+            }
+            pill.style.transform = `translate3d(${(cx - pill.offsetWidth / 2).toFixed(1)}px, ${(cy - pill.offsetHeight / 2).toFixed(1)}px, 0)`;
+            if (cx !== tx || cy !== ty) raf = requestAnimationFrame(paint);
+          };
+
+          const showPill = (on) => {
+            if (hovering === on) return;
+            hovering = on;
+            updatePill();
+          };
+
+          learn.addEventListener('pointermove', (event) => {
+            if (event.pointerType === 'touch' || coarse.matches) return;
+            const target = event.target instanceof Element ? event.target : null;
+            if (!target || !target.closest('.learn__stage') || target.closest('.learn__center, .learn__sound')) {
+              showPill(false);
+              return;
+            }
+            const sr = stage.getBoundingClientRect();
+            const pr = panel.getBoundingClientRect();
+            const halfW = pill.offsetWidth / 2;
+            const halfH = pill.offsetHeight / 2;
+            const visibleBottom = Math.min(sr.bottom, pr.top) - sr.top;
+            const limit = Math.max(halfH + 8, visibleBottom - halfH - 6);
+            tx = Math.min(Math.max(event.clientX - sr.left, halfW + 8), sr.width - halfW - 8);
+            ty = Math.min(Math.max(event.clientY - sr.top, halfH + 8), limit);
+            if (cx === null) { cx = tx; cy = ty; }
+            showPill(true);
+            if (!raf) raf = requestAnimationFrame(paint);
+          });
+          learn.addEventListener('pointerleave', () => showPill(false));
+          learn.addEventListener('pointercancel', () => showPill(false));
 
           if (toggle && more) {
             more.setAttribute('aria-hidden', 'true');
