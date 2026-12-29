@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TVAM Money: see the whole picture before you invest</title>
-  <meta name="description" content="Understand goals, costs and risk before investing in mutual funds. Free SIP, lump sum and goal calculators. From an AMFI-registered distributor.">
+  <title>TVAM Money: guided mutual fund investing built around your goals</title>
+  <meta name="description" content="Guided mutual fund investing built around your goals. Understand risk and costs, try free SIP, lump sum and goal calculators, and register for app launch updates.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#144B94">
   <!-- Preview build: replace the placeholder domain after sign-off. -->
@@ -1509,6 +1509,8 @@
       line-height: 1.12;
     }
 
+    #commission-disclosure { scroll-margin-top: 100px; }
+
     .pay-card__text {
       margin: 0 0 16px;
       color: #DDE8F7;
@@ -2031,16 +2033,48 @@
 
     .launch__stage {
       position: relative;
+      isolation: isolate;
       height: 100vh;
       min-height: 560px;
       overflow: hidden;
-      background: var(--white);
+      background: var(--orange) linear-gradient(135deg, #F57A3B 0%, #F06321 44%, #D24B10 82%, #C9460C 100%);
+    }
+
+    /* Quiet brand shapes on the orange opening frame; the blue frame covers them as it expands */
+    .launch__stage::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: -30%;
+      right: -12%;
+      width: min(44vw, 620px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 248, 242, 0.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(255, 248, 242, 0.055), 0 0 0 98px rgba(255, 248, 242, 0.032), 0 0 0 152px rgba(255, 248, 242, 0.018);
+      pointer-events: none;
+    }
+
+    .launch__stage::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: 0;
+      bottom: 0;
+      width: 44%;
+      height: 38%;
+      background-image: radial-gradient(rgba(255, 248, 242, 0.22) 1px, transparent 1.4px);
+      background-size: 22px 22px;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 72%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 72%);
+      pointer-events: none;
     }
 
     .js .launch__stage { position: sticky; top: 0; }
 
     .launch__frame {
       position: absolute;
+      z-index: 1;
       inset: 0;
       overflow: hidden;
       background: #002689 linear-gradient(180deg, #002081 0%, #002388 12%, #00248C 24%, #00258F 42%, #002690 58%, #002895 76%, #002B9B 90%, #002EA2 100%);
@@ -2075,6 +2109,7 @@
 
     .launch__overlay {
       position: absolute;
+      z-index: 2;
       inset: 0;
       display: flex;
       flex-direction: column;
@@ -2082,7 +2117,42 @@
       padding: clamp(100px, 12.5vh, 128px) 0 clamp(22px, 4.6vh, 44px);
     }
 
-    .launch__overlay .container { width: 100%; }
+    /* Low-visibility shapes on the full-bleed blue end frame, fading in with its copy */
+    .js .launch__overlay > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .js .launch__overlay:not(.is-start)::before,
+    .js .launch__overlay:not(.is-start)::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .js .launch__overlay:not(.is-start)::before {
+      top: -24%;
+      right: -8%;
+      width: min(38vw, 520px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 50%;
+      box-shadow: 0 0 0 46px rgba(255, 255, 255, 0.035), 0 0 0 96px rgba(255, 255, 255, 0.02);
+    }
+
+    .js .launch__overlay:not(.is-start)::after {
+      left: 0;
+      bottom: 0;
+      width: 34%;
+      height: 36%;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.4px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(35deg, #000 0%, transparent 78%);
+      mask-image: linear-gradient(35deg, #000 0%, transparent 78%);
+    }
+
+    .launch__overlay .container { width: min(1200px, 100% - var(--gutter)); }
 
     .js .launch__overlay {
       opacity: 0;
@@ -2202,11 +2272,11 @@
       position: absolute;
       left: 50%;
       bottom: clamp(18px, 4vh, 38px);
-      z-index: 2;
+      z-index: 3;
       transform: translateX(-50%);
       align-items: center;
       gap: 8px;
-      color: var(--slate);
+      color: #3F1808;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -2223,13 +2293,88 @@
 
     .launch.is-static .launch__hint { display: none; }
 
+    /* Start of the scroll animation: small art on the left, copy and form on the right */
+    .launch__overlay.is-start {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-content: center;
+      align-items: center;
+      row-gap: clamp(18px, 2.4vh, 28px);
+      column-gap: clamp(28px, 4vw, 64px);
+      padding: clamp(92px, 11vh, 116px) max(clamp(24px, 5vw, 72px), calc((100vw - 1200px) / 2)) clamp(30px, 4.5vh, 48px);
+    }
+
+    .launch__overlay.is-start .container {
+      grid-column: 2;
+      justify-self: start;
+      width: 100%;
+      max-width: 560px;
+      margin: 0;
+    }
+
+    .launch__overlay.is-start .launch__head {
+      justify-items: start;
+      text-align: left;
+    }
+
+    .launch__overlay.is-start .launch__title {
+      max-width: 15ch;
+      color: #fff;
+      font-size: clamp(1.75rem, 0.9rem + 2.8vw, 3.5rem);
+      text-shadow: 0 2px 16px rgba(92, 28, 0, 0.18);
+    }
+
+    .launch__overlay.is-start .launch__lead {
+      max-width: 46ch;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(92, 28, 0, 0.14);
+    }
+
+    .launch__overlay.is-start .launch__foot { justify-items: start; }
+
+    .launch__overlay.is-start .launch__form {
+      justify-content: flex-start;
+      width: min(100%, 520px);
+    }
+
+    .launch__overlay.is-start .launch__input {
+      flex-basis: 170px;
+      border-color: rgba(90, 28, 0, 0.2);
+      box-shadow: 0 14px 30px -20px rgba(90, 28, 0, 0.45);
+    }
+
+    .launch__overlay.is-start .launch__input::placeholder { color: #7D655A; }
+
+    .launch__overlay.is-start .launch__input:focus-visible {
+      outline-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .launch__overlay.is-start .launch__btn {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .launch__overlay.is-start .launch__btn:hover { background: #16365F; }
+
+    .launch__overlay.is-start .launch__btn:focus-visible { outline-color: #fff; }
+
+    .launch__overlay.is-start .launch__status,
+    .launch__overlay.is-start .launch__note {
+      color: #fff;
+      text-align: left;
+      text-shadow: 0 1px 8px rgba(92, 28, 0, 0.14);
+    }
+
+    .launch__overlay.is-start .launch__status[data-state="error"] { color: #3F1808; text-shadow: none; }
+
     @media (min-width: 721px) {
       .launch.is-static .launch__media { transform: translateY(50px); }
     }
 
     /* Without JS: stack the copy above the illustration instead of pinning it over the phone */
-    html:not(.js) .launch__stage { height: auto; min-height: 0; }
-    html:not(.js) .launch__frame { position: relative; inset: auto; display: flex; flex-direction: column; }
+    html:not(.js) .launch__stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+    html:not(.js) .launch__frame { position: relative; inset: auto; }
     html:not(.js) .launch__scrim { display: none; }
     html:not(.js) .launch__media { position: static; width: 100%; height: auto; -webkit-mask-image: none; mask-image: none; transform: none; }
     html:not(.js) .launch__overlay { position: static; inset: auto; order: -1; gap: clamp(28px, 5vh, 52px); padding-bottom: clamp(28px, 5vh, 48px); }
@@ -3710,6 +3855,46 @@
       line-height: 1.65;
     }
 
+    .learn__topics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: min(1120px, 100%);
+      margin: 0 auto clamp(14px, 1.6vw, 20px);
+    }
+
+    .learn__topic {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: clamp(0.8125rem, 0.78rem + 0.14vw, 0.875rem);
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+    }
+
+    .learn__topic:hover {
+      border-color: rgba(20, 75, 148, 0.42);
+      color: var(--blue);
+    }
+
+    .learn__topic:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .learn__topic.is-active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
     .learn__frame {
       --learn-radius: clamp(22px, 2.6vw, 34px);
       position: relative;
@@ -4269,7 +4454,7 @@
     .js .testimonial__slide {
       flex: 0 0 100%;
       display: flex;
-      padding: clamp(20px, 2.2vw, 28px) clamp(14px, 2.6vw, 36px) clamp(20px, 2.2vw, 28px) clamp(58px, 6vw, 84px);
+      padding: clamp(20px, 2.2vw, 28px) clamp(48px, 4.8vw, 64px) clamp(20px, 2.2vw, 28px) clamp(58px, 6vw, 84px);
       perspective: 1200px;
     }
 
@@ -4471,25 +4656,33 @@
       display: none;
       align-items: center;
       justify-content: center;
-      gap: clamp(12px, 1.6vw, 18px);
-      margin-top: clamp(4px, 0.7vw, 9px);
+      margin-top: clamp(8px, 1vw, 12px);
     }
 
     .js .testimonial__controls { display: flex; }
 
+    /* Arrows sit at the left and right edges of the slide, vertically centred */
     .testimonial__nav {
+      position: absolute;
+      top: 50%;
+      z-index: 6;
       display: grid;
       place-items: center;
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       padding: 0;
-      border: 1px solid rgba(20, 75, 148, 0.4);
+      border: 1px solid rgba(20, 75, 148, 0.28);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--blue);
       cursor: pointer;
+      box-shadow: 0 10px 22px -14px rgba(12, 39, 72, 0.55);
+      transform: translateY(-50%);
       transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
     }
+
+    .testimonial__nav--prev { left: clamp(-42px, -3vw, -18px); }
+    .testimonial__nav--next { right: clamp(-42px, -3vw, -18px); }
 
     .testimonial__nav:hover {
       background: var(--blue);
@@ -4497,19 +4690,24 @@
       color: #fff;
     }
 
-    .testimonial__nav:active { transform: scale(0.94); }
-    .testimonial__nav svg { width: 18px; height: 18px; }
+    .testimonial__nav:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .testimonial__nav:active { transform: translateY(-50%) scale(0.94); }
+    .testimonial__nav svg { width: 17px; height: 17px; }
 
     .testimonial__dots {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
     }
 
     .testimonial__dot {
       position: relative;
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       padding: 0;
       border: 0;
       border-radius: 50%;
@@ -4528,15 +4726,22 @@
 
     .testimonial__dot[aria-selected="true"] {
       background: var(--blue);
-      transform: scale(1.35);
+      transform: scale(1.3);
     }
 
     @media (max-width: 760px) {
       .testimonial__slide { padding: 0 8px 0 44px; }
 
       .js .testimonial__slide {
-        padding: clamp(14px, 3.5vw, 20px) clamp(8px, 2.6vw, 16px) clamp(14px, 3.5vw, 20px) clamp(44px, 9vw, 62px);
+        padding: clamp(14px, 3.5vw, 20px) clamp(32px, 8vw, 44px) clamp(14px, 3.5vw, 20px) clamp(44px, 9vw, 62px);
       }
+
+      .testimonial__nav {
+        width: 36px;
+        height: 36px;
+      }
+
+      .testimonial__nav svg { width: 15px; height: 15px; }
 
       .js .testimonial__spark {
         left: calc(clamp(44px, 9vw, 62px) + clamp(14px, 5vw, 34px) + clamp(-42px, -9vw, -28px));
@@ -4911,7 +5116,7 @@
       .about__panel { border-radius: 16px; }
       .about__panel-label { left: 12px; right: 10px; bottom: 12px; gap: 8px; }
       .about__panel-bar { height: 20px; }
-      .about__panel-name { font-size: 0.875rem; }
+      .about__panel-name { font-size: 0.8125rem; white-space: normal; overflow: visible; text-overflow: clip; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -4934,75 +5139,6 @@
         radial-gradient(42% 36% at 0% 100%, rgba(240, 99, 33, 0.055), transparent 74%),
         var(--paper);
       scroll-margin-top: 88px;
-
-    }
-
-    /* Low-opacity shapes behind the conversation; they drift with scroll so the page feels in motion */
-    .faq__bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .faq > .container { position: relative; z-index: 1; }
-
-    .faq__shape {
-      position: absolute;
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .faq__shape--ring {
-      top: 14%;
-      left: clamp(-230px, -11vw, -100px);
-      width: clamp(280px, 36vw, 520px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(20, 75, 148, 0.15);
-      border-radius: 50%;
-      transform: translate3d(0, calc(var(--faq-y, 0px) * 0.06), 0);
-    }
-
-    .faq__shape--arc {
-      top: 52%;
-      right: clamp(-280px, -13vw, -120px);
-      width: clamp(320px, 42vw, 600px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(240, 99, 33, 0.22);
-      border-radius: 50%;
-      transform: translate3d(0, calc(var(--faq-y, 0px) * -0.05), 0);
-    }
-
-    .faq__shape--dots {
-      top: 70%;
-      left: 4%;
-      width: 210px;
-      height: 210px;
-      background: radial-gradient(rgba(20, 75, 148, 0.24) 1.4px, transparent 1.6px) 0 0 / 18px 18px;
-      -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
-      mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
-      transform: translate3d(0, calc(var(--faq-y, 0px) * 0.09), 0);
-    }
-
-    .faq__shape--frame {
-      top: 31%;
-      right: 7%;
-      width: clamp(84px, 9vw, 132px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(20, 75, 148, 0.16);
-      border-radius: 26px;
-      transform: translate3d(0, calc(var(--faq-y, 0px) * -0.07), 0) rotate(14deg);
-    }
-
-    .faq__shape--dot {
-      top: 24%;
-      left: 45%;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: rgba(240, 99, 33, 0.32);
-      transform: translate3d(0, calc(var(--faq-y, 0px) * 0.12), 0);
     }
 
     .faq__grid {
@@ -5047,8 +5183,8 @@
       flex-direction: column;
       gap: clamp(10px, 1.2vw, 14px);
       min-width: 0;
-      /* Tail room so the final questions can still reach the frame centre while heading stays pinned */
-      padding-bottom: 42vh;
+      /* Tail room so the final question can still reach the frame centre, then hand off to the closing section */
+      padding-bottom: 14vh;
     }
 
     .faq-item { min-width: 0; }
@@ -5224,8 +5360,84 @@
       .faq-item__bubble { border-radius: 5px 15px 15px 15px; }
     }
 
+    /* Small skip control that rides the right side while the FAQ is on screen */
+    .faq__skip {
+      position: fixed;
+      top: 50%;
+      right: clamp(10px, 1.8vw, 26px);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px 8px 14px;
+      border: 1px solid rgba(20, 75, 148, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--blue);
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 0.875rem;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px -18px rgba(12, 39, 72, 0.5);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-50%) translateX(8px);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0s linear 220ms, background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+
+    .faq__skip.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-50%);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 0s, background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+
+    .faq__skip:hover {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .faq__skip:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .faq__skip svg {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      transition: transform 240ms var(--ease);
+    }
+
+    .faq__skip[data-dir="up"] svg { transform: rotate(180deg); }
+
+    @media (min-width: 721px) and (max-width: 1380px) {
+      /* Keep the floating skip pill clear of the question column on narrower screens */
+      .faq__grid { padding-right: 132px; }
+    }
+
+    @media (max-width: 720px) {
+      .faq__skip {
+        top: auto;
+        bottom: 12px;
+        right: 10px;
+        gap: 6px;
+        padding: 7px 10px 7px 12px;
+        font-size: 0.8125rem;
+        transform: translateX(8px);
+      }
+      .faq__skip svg { width: 12px; height: 12px; }
+      .faq__skip.is-visible { transform: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .faq__shape { transform: none !important; }
+      .faq__skip,
+      .faq__skip svg { transition: none; }
       .faq-item__q,
       .faq-item__icon,
       .faq-item__icon::before,
@@ -5519,6 +5731,21 @@
       line-height: 1.6;
     }
 
+    .site-footer__legal {
+      margin: 0;
+      color: var(--on-dark-muted);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+
+    .site-footer__legal a {
+      color: var(--on-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer__legal a:hover { color: #fff; }
+
     @media (max-width: 900px) {
       .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .site-footer__brand { grid-column: 1 / -1; }
@@ -5663,9 +5890,9 @@
       <nav class="hdr__nav" aria-label="Primary">
         <ul class="hdr__list">
           <li><a class="hdr__link" href="#why">Why TVAM</a></li>
-          <li><a class="hdr__link" href="#costs">Costs</a></li>
-          <li><a class="hdr__link" href="#how">How it works</a></li>
           <li><a class="hdr__link" href="#calculators">Calculators</a></li>
+          <li><a class="hdr__link" href="#how">How it works</a></li>
+          <li><a class="hdr__link" href="#costs">Costs</a></li>
           <li><a class="hdr__link" href="#learn">Learn</a></li>
           <li><a class="hdr__link" href="#about">About</a></li>
           <li><a class="hdr__link" href="#faq">FAQ</a></li>
@@ -5683,9 +5910,9 @@
     <div class="hdr__sheet" id="hdr-menu" data-menu hidden>
       <ul class="hdr__sheet-list">
         <li><a href="#why">Why TVAM</a></li>
-        <li><a href="#costs">Costs</a></li>
-        <li><a href="#how">How it works</a></li>
         <li><a href="#calculators">Calculators</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#costs">Costs</a></li>
         <li><a href="#learn">Learn</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -5699,17 +5926,17 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__inner">
         <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title" data-split>See the <span class="hero__grad">whole picture</span> before you invest<span class="hero__dot">.</span></h1>
+          <h1 class="hero__title" id="hero-title" data-split>Guided <span class="hero__grad">mutual fund investing,</span> built around your goals<span class="hero__dot">.</span></h1>
 
-          <p class="hero__lead rise" style="--d: 420ms">A return is one number. TVAM Money helps you weigh it against your goal, your time, your costs and your risk. Mutual fund investing, with guidance.</p>
+          <p class="hero__lead rise" style="--d: 420ms">TVAM Money helps you start with what the money is for, understand risk and costs, and explore suitable mutual fund schemes with human guidance from Ara Financial Services.</p>
 
           <div class="hero__actions rise" style="--d: 540ms">
             <a class="btn btn--light" href="#calculators">Try the calculators</a>
-            <a class="btn btn--ghost" href="#how">See how guidance works</a>
+            <a class="btn btn--ghost" href="#app">Get launch updates</a>
           </div>
 
           <div class="hero__foot rise" style="--d: 660ms">
-            <p class="hero__reg">Backed by Ara Financial Services, AMFI-registered Mutual Fund Distributor, ARN-76035. The TVAM Money app is in development.</p>
+            <p class="hero__reg">From Ara Financial Services, AMFI-registered Mutual Fund Distributor, ARN-76035. The TVAM Money app is in development.</p>
           </div>
         </div>
 
@@ -5719,12 +5946,11 @@
       </div>
     </section>
 
-    <!-- Why TVAM (#why): horizontal question cards -->
     <section class="why" id="why" aria-labelledby="why-title">
       <div class="container">
         <div class="why__head">
           <h2 class="why__title" id="why-title">Good decisions start with better questions</h2>
-          <p class="why__lead">It is natural to ask what a fund returned. Before you act on the answer, a few more questions are worth asking. These are the ones we start with.</p>
+          <p class="why__lead">A return is only one part of the picture. TVAM Money starts with your goal, how much risk you can take and the guidance you need to choose suitable schemes.</p>
         </div>
 
         <ol class="why__grid">
@@ -5733,20 +5959,20 @@
             <div class="qcard__inner">
               <div class="qcard__face qcard__face--front">
                 <div class="qcard__media">
-                  <img class="qcard__img" src="assets/why/goal.webp" width="900" height="1200" alt="A woman resting her chin on her hand, thinking about what she needs the money for" loading="lazy" decoding="async">
+                  <img class="qcard__img" src="assets/why/goal.webp" width="900" height="1200" alt="A woman thinking about a goal, such as a home, a trip or long-term wealth" loading="lazy" decoding="async">
                   <div class="qcard__shade" aria-hidden="true"></div>
                 </div>
                 <div class="qcard__body">
                   <p class="qcard__common">&ldquo;Which fund gave the highest return?&rdquo;</p>
-                  <h3 class="qcard__ask">Does it suit what I need this money for?</h3>
+                  <h3 class="qcard__ask">What am I saving for?</h3>
                 </div>
                 <span class="qcard__q" aria-hidden="true">?</span>
                 <div class="qcard__glare" aria-hidden="true"></div>
               </div>
               <div class="qcard__face qcard__face--back">
                 <div class="qcard__glare" aria-hidden="true"></div>
-                <p class="qcard__a-label">Worth a second look</p>
-                <p class="qcard__a">A fund that suits one goal and time span may not suit another.</p>
+                <p class="qcard__a-label">Start with the goal</p>
+                <p class="qcard__a">A home, a trip, a wedding or long-term wealth: each goal has its own time horizon.</p>
                 <span class="qcard__q qcard__q--ans" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               </div>
             </div>
@@ -5757,20 +5983,20 @@
             <div class="qcard__inner">
               <div class="qcard__face qcard__face--front">
                 <div class="qcard__media">
-                  <img class="qcard__img" src="assets/why/understand.webp" width="900" height="1200" alt="A couple leaning over a laptop and notebook, studying the numbers together" loading="lazy" decoding="async">
+                  <img class="qcard__img" src="assets/why/understand.webp" width="900" height="1200" alt="A couple leaning over a laptop and notebook, reviewing their risk comfort together" loading="lazy" decoding="async">
                   <div class="qcard__shade" aria-hidden="true"></div>
                 </div>
                 <div class="qcard__body">
                   <p class="qcard__common">&ldquo;How quickly can I start?&rdquo;</p>
-                  <h3 class="qcard__ask">Do I understand what I am starting?</h3>
+                  <h3 class="qcard__ask">How much risk can I take?</h3>
                 </div>
                 <span class="qcard__q" aria-hidden="true">?</span>
                 <div class="qcard__glare" aria-hidden="true"></div>
               </div>
               <div class="qcard__face qcard__face--back">
                 <div class="qcard__glare" aria-hidden="true"></div>
-                <p class="qcard__a-label">Before you tap start</p>
-                <p class="qcard__a">Know how the fund invests and how much it can move before money goes in.</p>
+                <p class="qcard__a-label">Know what can move</p>
+                <p class="qcard__a">Understanding ups and downs helps you stay invested for your time horizon.</p>
                 <span class="qcard__q qcard__q--ans" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               </div>
             </div>
@@ -5781,20 +6007,20 @@
             <div class="qcard__inner">
               <div class="qcard__face qcard__face--front">
                 <div class="qcard__media">
-                  <img class="qcard__img" src="assets/why/cost.webp" width="900" height="1200" alt="A woman holding her forehead with her eyes closed, worried about what a mistake could cost" loading="lazy" decoding="async">
+                  <img class="qcard__img" src="assets/why/cost.webp" width="900" height="1200" alt="A woman pausing to think about the costs of an investment decision" loading="lazy" decoding="async">
                   <div class="qcard__shade" aria-hidden="true"></div>
                 </div>
                 <div class="qcard__body">
                   <p class="qcard__common">&ldquo;What could I make?&rdquo;</p>
-                  <h3 class="qcard__ask">What could it cost me to get this wrong?</h3>
+                  <h3 class="qcard__ask">What will it cost me?</h3>
                 </div>
                 <span class="qcard__q" aria-hidden="true">?</span>
                 <div class="qcard__glare" aria-hidden="true"></div>
               </div>
               <div class="qcard__face qcard__face--back">
                 <div class="qcard__glare" aria-hidden="true"></div>
-                <p class="qcard__a-label">Read past the fee</p>
-                <p class="qcard__a">Selling in a hurry, or staying in an unsuitable fund, can cost more than a fee.</p>
+                <p class="qcard__a-label">Look beyond returns</p>
+                <p class="qcard__a">Expense ratio, exit load and tax all shape what you keep.</p>
                 <span class="qcard__q qcard__q--ans" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               </div>
             </div>
@@ -5805,20 +6031,20 @@
             <div class="qcard__inner">
               <div class="qcard__face qcard__face--front">
                 <div class="qcard__media">
-                  <img class="qcard__img" src="assets/why/emergency.webp" width="900" height="1200" alt="A couple at a laptop, the man resting a hand on his chin in thought" loading="lazy" decoding="async">
+                  <img class="qcard__img" src="assets/why/emergency.webp" width="900" height="1200" alt="A couple discussing guidance at a laptop, the man resting a hand on his chin in thought" loading="lazy" decoding="async">
                   <div class="qcard__shade" aria-hidden="true"></div>
                 </div>
                 <div class="qcard__body">
                   <p class="qcard__common">&ldquo;Should I invest more?&rdquo;</p>
-                  <h3 class="qcard__ask">What else does this money need to do?</h3>
+                  <h3 class="qcard__ask">Who is guiding me?</h3>
                 </div>
                 <span class="qcard__q" aria-hidden="true">?</span>
                 <div class="qcard__glare" aria-hidden="true"></div>
               </div>
               <div class="qcard__face qcard__face--back">
                 <div class="qcard__glare" aria-hidden="true"></div>
-                <p class="qcard__a-label">The rest of the picture</p>
-                <p class="qcard__a">Emergency savings and near-term needs come into the picture too.</p>
+                <p class="qcard__a-label">Human guidance</p>
+                <p class="qcard__a">Guidance through Ara Financial Services, a mutual fund distributor, helps you understand why a scheme fits.</p>
                 <span class="qcard__q qcard__q--ans" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               </div>
             </div>
@@ -5826,353 +6052,16 @@
         </li>
         </ol>
 
-        <p class="why__more"><a class="text-link" href="#costs">See what a decision costs</a></p>
+        <p class="why__more"><a class="text-link" href="#costs">See costs and risks</a></p>
       </div>
     </section>
-
-    <!-- What a decision costs (#costs): animated vector scene + four cost cards on blue -->
-    <section class="costs" id="costs" aria-labelledby="costs-title">
-      <svg class="costs__mesh" aria-hidden="true" focusable="false">
-        <defs>
-          <pattern id="costDots" width="26" height="26" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="1.3" fill="currentColor"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#costDots)"/>
-      </svg>
-
-      <div class="container">
-        <div class="costs__head">
-          <div class="costs__intro">
-            <p class="costs__eyebrow">What will this cost me?</p>
-            <h2 class="costs__title" id="costs-title"><span class="costs__line">Some costs are printed.</span> <span class="costs__line">Some are not.</span></h2>
-          </div>
-          <p class="costs__lead">Knowing both helps you decide with your eyes open.</p>
-        </div>
-
-        <div class="costs__body">
-          <figure class="vector-stage" data-vector-stage aria-label="Animated illustration: a person reads a printed cost sheet while orange rupee coins rise from the unprinted opportunity-cost line and fade, never billed.">
-            <svg class="vector-stage__art" viewBox="0 50 560 380" fill="none" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="vCoinGrad" x1="76" y1="204" x2="148" y2="288" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#FF914F"/>
-                  <stop offset="1" stop-color="#F06321"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Drafting guides -->
-              <g fill="none" stroke="#FFFFFF">
-                <circle cx="112" cy="246" r="128" stroke-opacity="0.07"/>
-                <circle cx="112" cy="246" r="192" stroke-opacity="0.05"/>
-                <path d="M40 402H528" stroke-opacity="0.14" stroke-linecap="round"/>
-                <path d="M112 62V430" stroke-opacity="0.08" stroke-linecap="round"/>
-                <g stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round">
-                  <path d="M46 82h12M52 76v12"/>
-                  <path d="M506 422h12M512 416v12"/>
-                </g>
-              </g>
-
-              <!-- Orbiting vector dots -->
-              <g class="v-orbit">
-                <circle cx="176" cy="246" r="4" fill="#FFFFFF" fill-opacity="0.85"/>
-                <circle cx="48" cy="246" r="3" fill="#F06321"/>
-              </g>
-
-              <!-- The money: a large orange coin -->
-              <g class="v-bigcoin-wrap">
-                <g class="v-bigcoin">
-                  <circle cx="112" cy="246" r="44" fill="url(#vCoinGrad)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
-                  <circle cx="112" cy="246" r="33" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.4"/>
-                  <path d="M94 219H130M94 229H122M94 219c14 0 24 5 24 15s-10 15-24 15M104 249l24 24" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-              </g>
-
-              <!-- The human beat: reads the printed bill, then looks up and points at what never gets billed -->
-              <g class="v-person">
-                <ellipse cx="196" cy="404" rx="36" ry="5" fill="#05152E" fill-opacity="0.3"/>
-
-                <path d="M183 258C175 270 169 286 173 300" stroke="#C4D6EE" stroke-width="11" stroke-linecap="round"/>
-                <circle cx="173.5" cy="303" r="5" fill="#E3EAF3"/>
-
-                <path d="M187 328L184 396" stroke="#C4D6EE" stroke-width="12" stroke-linecap="round"/>
-                <path d="M203 328L207 396" stroke="#E3EAF3" stroke-width="12" stroke-linecap="round"/>
-                <path d="M177 400h15M202 400h15" stroke="#E3EAF3" stroke-width="6.5" stroke-linecap="round"/>
-
-                <path d="M181 255C181 248 185 244 191 244H204C210 244 214 248 214 255L212 320C212 327 208 331 202 331H192C186 331 182 327 182 320Z" fill="#E8F0FA"/>
-                <path d="M197 252V272" stroke="#AFC4E0" stroke-width="1.6" stroke-linecap="round"/>
-
-                <rect x="192" y="231" width="9" height="15" rx="4.5" fill="#DCE8F6"/>
-
-                <!-- orange scarf: the brand accent moved from face to collar -->
-                <path d="M186 241c6 4 14 4 20 0l3 5c-7 5-17 5-25 1z" fill="#F06321"/>
-                <path d="M188 246l-5 10 7-2.5z" fill="#D9531A"/>
-
-                <g class="v-head">
-                  <circle cx="197" cy="220" r="17" fill="#F6FAFF"/>
-                  <circle cx="186" cy="222" r="3.2" fill="#E3EAF3"/>
-                  <path d="M181 224c-3-13 6-22 18-22 9 0 16 6 17 15-4-4-9-6-14-6-8 0-14 4-18 10-1 2-2 3-3 3z" fill="#0C2748"/>
-                  <g class="v-eye"><circle cx="204.4" cy="222.4" r="1.9" fill="#0C2748"/></g>
-                  <path d="M197.6 213.4c3.6-1.6 7.4-1.3 10.8.5" stroke="#0C2748" stroke-width="1.7" stroke-linecap="round"/>
-                  <path class="v-mouth" d="M201.4 230.2c2.2 2.4 5.2 2.6 7.8.6" stroke="#0C2748" stroke-width="1.7" stroke-linecap="round"/>
-                </g>
-
-                <g class="v-arm">
-                  <path d="M210 255C219 264 227 272 233 273C241 271 246 258 249 246" stroke="#E8F0FA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="250.5" cy="240.5" r="6" fill="#F6FAFF"/>
-                  <path d="M253 237.5L257 229.5" stroke="#F6FAFF" stroke-width="4.8" stroke-linecap="round"/>
-                  <path d="M250 244L254.5 247.5" stroke="#F6FAFF" stroke-width="4" stroke-linecap="round"/>
-                </g>
-
-                <g class="v-rays">
-                  <path d="M222 198l7-6M226 206l9-1M226 214l7 4" stroke="#FFC9A6" stroke-width="2.2" stroke-linecap="round"/>
-                </g>
-              </g>
-
-              <!-- Printed statement -->
-              <g transform="rotate(2.4 400 238)">
-                <g class="v-bill">
-                  <rect x="286" y="78" width="244" height="346" rx="16" fill="#071B38" fill-opacity="0.42"/>
-                  <rect x="278" y="64" width="244" height="346" rx="16" fill="#FFFFFF"/>
-
-                  <rect x="296" y="86" width="12" height="12" rx="2.5" fill="none" stroke="#144B94" stroke-width="1.5"/>
-                  <path d="M299 90h6M299 93.5h4" stroke="#144B94" stroke-width="1.3" stroke-linecap="round"/>
-                  <text x="316" y="96.5" fill="#4A5A70" font-family="Figtree, system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6">COST SHEET</text>
-                  <path d="M296 112H504" stroke="#E3EAF3"/>
-
-            <g class="v-row" style="--d: 260ms">
-              <text class="v-no" x="298" y="148">01</text>
-              <text class="v-title" x="322" y="148">Expense ratio</text>
-              <rect x="470" y="133" width="30" height="20" rx="5" fill="none" stroke="#0C2748" stroke-width="1.3"/>
-              <path class="v-tick" style="--d: 560ms" d="M478.4 143l3.6 3.8 7.2-8.8"/>
-              <rect class="v-bar" x="322" y="158" width="158" height="4" rx="2"/>
-              <rect class="v-bar v-bar--soft" x="322" y="168" width="112" height="4" rx="2"/>
-            <path d="M296 188H504" stroke="#E9EEF5"/>
-            </g>
-            <g class="v-row" style="--d: 410ms">
-              <text class="v-no" x="298" y="210">02</text>
-              <text class="v-title" x="322" y="210">Exit load</text>
-              <rect x="470" y="195" width="30" height="20" rx="5" fill="none" stroke="#0C2748" stroke-width="1.3"/>
-              <path class="v-tick" style="--d: 650ms" d="M478.4 205l3.6 3.8 7.2-8.8"/>
-              <rect class="v-bar" x="322" y="220" width="78" height="4" rx="2"/>
-              <rect class="v-bar v-bar--soft" x="322" y="230" width="0" height="4" rx="2"/>
-            <path d="M296 250H504" stroke="#E9EEF5"/>
-            </g>
-            <g class="v-row" style="--d: 560ms">
-              <text class="v-no" x="298" y="272">03</text>
-              <text class="v-title" x="322" y="272">Tax on gains</text>
-              <rect x="470" y="257" width="30" height="20" rx="5" fill="none" stroke="#0C2748" stroke-width="1.3"/>
-              <path class="v-tick" style="--d: 740ms" d="M478.4 267l3.6 3.8 7.2-8.8"/>
-              <rect class="v-bar" x="322" y="282" width="130" height="4" rx="2"/>
-              <rect class="v-bar v-bar--soft" x="322" y="292" width="86" height="4" rx="2"/>
-            </g>
-
-                  <!-- The line that never prints -->
-                  <g class="v-ghost">
-                    <rect class="v-ghost-box" x="294" y="326" width="212" height="62" rx="10"/>
-                    <text class="v-no" x="308" y="354" fill="#B8450F">04</text>
-                    <text class="v-title" x="332" y="354">Opportunity cost</text>
-                    <path d="M332 366h90" stroke="#F06321" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
-                  </g>
-                </g>
-              </g>
-
-              <!-- Ghost coins lifting off the unprinted line, drifting up and fading unrealized -->
-              <g>
-                <g transform="translate(430 396)">
-                  <g class="coin" style="--dx: 34px; --dy: -120px; --sx: -6px; --delay: 300ms">
-                    <circle class="coin__ring" r="13"/>
-                    <text class="coin__sym" x="0" y="0.5" font-size="14">&#8377;</text>
-                  </g>
-                </g>
-                <g transform="translate(468 398)">
-                  <g class="coin" style="--dx: 46px; --dy: -170px; --sx: 6px; --delay: 1400ms">
-                    <circle class="coin__ring" r="11"/>
-                    <text class="coin__sym" x="0" y="0.4" font-size="12">&#8377;</text>
-                  </g>
-                </g>
-                <g transform="translate(492 392)">
-                  <g class="coin" style="--dx: 32px; --dy: -196px; --sx: 4px; --delay: 2500ms">
-                    <circle class="coin__ring" r="9.5"/>
-                    <text class="coin__sym" x="0" y="0.4" font-size="10.5">&#8377;</text>
-                  </g>
-                </g>
-              </g>
-            </svg>
-            <figcaption class="vector-stage__caption">
-              <span class="vector-stage__key">Printed</span>
-              <span class="vector-stage__key vector-stage__key--ghost">Not on the bill</span>
-            </figcaption>
-          </figure>
-
-        <div class="costs__side">
-          <ol class="cost-cards">
-          <li class="cost-card">
-            <div class="cost-card__top">
-              <span class="cost-card__no" aria-hidden="true">01</span>
-              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 17.5l11-11"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></span>
-            </div>
-            <h3 class="cost-card__title">Expense ratio</h3>
-            <p class="cost-card__desc">A yearly charge taken from the fund, reflected in its NAV. In regular plans it includes distributor commission.</p>
-            <span class="cost-card__tag">Charged</span>
-          </li>
-          <li class="cost-card">
-            <div class="cost-card__top">
-              <span class="cost-card__no" aria-hidden="true">02</span>
-              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H13"/><path d="M10 12h9"/><path d="M16 9l3 3-3 3"/></svg></span>
-            </div>
-            <h3 class="cost-card__title">Exit load</h3>
-            <p class="cost-card__desc">A charge some schemes apply if you withdraw early.</p>
-            <span class="cost-card__tag">Sometimes charged</span>
-          </li>
-          <li class="cost-card">
-            <div class="cost-card__top">
-              <span class="cost-card__no" aria-hidden="true">03</span>
-              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 18h16"/><path d="M5 14l4.5-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg></span>
-            </div>
-            <h3 class="cost-card__title">Tax on gains</h3>
-            <p class="cost-card__desc">Depends on fund type, holding period and current law.</p>
-            <span class="cost-card__tag">Depends on you</span>
-          </li>
-          <li class="cost-card cost-card--ghost">
-            <div class="cost-card__top">
-              <span class="cost-card__no" aria-hidden="true">04</span>
-              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21v-8"/><path d="M12 13l7-7"/><path d="M14.5 6H19v4.5"/><path d="M12 13L7.5 8.5" stroke-opacity="0.5"/><path d="M5.5 11L7.5 8.5 10 11" stroke-opacity="0.5"/></svg></span>
-            </div>
-            <h3 class="cost-card__title">Opportunity cost</h3>
-            <p class="cost-card__desc">What the money might have done in a suitable alternative.</p>
-            <span class="cost-card__tag">Not billed</span>
-          </li>
-          </ol>
-
-          <aside class="pay-card" aria-labelledby="pay-title">
-            <div class="pay-card__intro">
-              <p class="pay-card__kicker">Margin note</p>
-              <h3 class="pay-card__title" id="pay-title">How we are paid</h3>
-            </div>
-            <div class="pay-card__body">
-              <p class="pay-card__text">Ara Financial Services distributes regular plans and receives commission from fund houses. Direct plans carry a lower expense ratio and are bought without a distributor.</p>
-              <a class="text-link" href="#commission-disclosure">Read the commission disclosure</a>
-            </div>
-          </aside>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How guidance works (#how): white field, corner-faded blue checker, five-step path -->
-    <section class="how" id="how" aria-labelledby="how-title">
-      <div class="how__top">
-        <div class="how__pattern" aria-hidden="true"></div>
-        <div class="container">
-        <div class="how__head">
-          <div class="how__intro">
-            <p class="how__eyebrow">What happens if I use TVAM Money?</p>
-            <h2 class="how__title" id="how-title">Guidance that starts with your goal</h2>
-            <p class="how__lead">As a mutual fund distributor, we help you choose among mutual fund schemes. Our guidance is incidental to that: it is about the schemes we recommend and whether they suit you.</p>
-            <div class="how__actions">
-              <a class="btn btn--blue" href="#calculators">Try the calculators</a>
-            </div>
-          </div>
-
-          <figure class="how__media" data-how-anim data-anim="assets/how/tvam-app-reveal.webp" data-start="assets/how/tvam-app-reveal-start.webp" data-end="assets/how/tvam-app-reveal-end.webp" data-anim-ms="2240">
-            <img src="assets/how/tvam-app-reveal-start.webp" width="362" height="284" alt="An orange book opens and a hand lifts a phone showing the TVAM Money logo." decoding="async">
-          </figure>
-        </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <ol class="steps" data-steps>
-          <li class="step" style="--i: 0">
-            <span class="step__no" aria-hidden="true">01</span>
-            <h3 class="step__title">Your goal</h3>
-            <p class="step__text">What the money is for and when.</p>
-          </li>
-          <li class="step" style="--i: 1">
-            <span class="step__no" aria-hidden="true">02</span>
-            <h3 class="step__title">Your comfort with risk</h3>
-            <p class="step__text">A risk profile, taken before any recommendation.</p>
-          </li>
-          <li class="step" style="--i: 2">
-            <span class="step__no" aria-hidden="true">03</span>
-            <h3 class="step__title">Suitable schemes</h3>
-            <p class="step__text">A short list, with why each is on it and what it costs.</p>
-          </li>
-          <li class="step" style="--i: 3">
-            <span class="step__no" aria-hidden="true">04</span>
-            <h3 class="step__title">You decide</h3>
-            <p class="step__text">Ask, compare, then invest if it suits you.</p>
-          </li>
-          <li class="step" style="--i: 4">
-            <span class="step__no" aria-hidden="true">05</span>
-            <h3 class="step__title">Reviews</h3>
-            <p class="step__text">Revisit as markets or your goals change.</p>
-          </li>
-        </ol>
-      </div>
-
-      <div class="container">
-        <hr class="how__rule">
-
-        <div class="how__lists" data-lists>
-          <div class="how__list">
-            <h3 class="how__list-title">You can expect</h3>
-            <ul class="how__items">
-              <li>Reasons in plain words</li>
-              <li>Costs stated</li>
-              <li>Risk discussed before return</li>
-            </ul>
-          </div>
-          <div class="how__list how__list--not">
-            <h3 class="how__list-title">We will not</h3>
-            <ul class="how__items">
-              <li>Promise returns</li>
-              <li>Rush you</li>
-              <li>Present an estimate as a certainty</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="launch" id="app" aria-labelledby="launch-title" data-launch>
-      <div class="launch__track">
-        <div class="launch__stage">
-          <div class="launch__frame" data-launch-frame>
-            <img class="launch__media" data-launch-media src="assets/app/register-notify-2.webp" width="1402" height="1122" alt="" decoding="async">
-            <div class="launch__scrim" data-launch-scrim aria-hidden="true"></div>
-            <div class="launch__overlay" data-launch-overlay>
-              <div class="container">
-                <div class="launch__head">
-                  <h2 class="launch__title" id="launch-title">Register to get notified on the app launch.</h2>
-                  <p class="launch__lead">Leave your email and we'll write once when the TVAM Money app is ready for you. Until then, use the calculators and learn at your pace.</p>
-                </div>
-              </div>
-              <div class="container">
-                <div class="launch__foot">
-                  <form class="launch__form" data-launch-form novalidate>
-                    <label class="sr-only" for="launch-email">Email address</label>
-                    <input class="launch__input" id="launch-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="launch-status launch-note">
-                    <button class="launch__btn" type="submit">Notify me</button>
-                  </form>
-                  <p class="launch__status" id="launch-status" role="status" aria-live="polite" data-launch-status></p>
-                  <p class="launch__note" id="launch-note">We'll only use this address to tell you when the app launches.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="launch__hint" data-launch-hint aria-hidden="true">Scroll to register <span>&darr;</span></div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- Calculators (#calculators) -->
     <section class="calc-sec" id="calculators" aria-labelledby="calc-title" data-calc>
       <div class="container">
         <div class="calc-sec__head">
           <h2 class="calc-sec__title" id="calc-title">Try the numbers yourself</h2>
-          <p class="calc-sec__lead">No sign-up. Change anything and see what moves.</p>
+          <p class="calc-sec__lead">No sign-up. See the estimated result, amount invested and estimated growth straight away. Email sharing is optional.</p>
         </div>
 
         <div class="calc">
@@ -6461,53 +6350,352 @@
       </dialog>
     </section>
 
-    <!-- Learn (#learn): placeholder film, tap-to-unmute hint that follows the cursor, expandable description -->
+    <!-- How guidance works (#how): white field, corner-faded blue checker, five-step path -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how__top">
+        <div class="how__pattern" aria-hidden="true"></div>
+        <div class="container">
+        <div class="how__head">
+          <div class="how__intro">
+            <p class="how__eyebrow">How TVAM Money works</p>
+            <h2 class="how__title" id="how-title">Guidance that starts with your goal</h2>
+            <p class="how__lead">TVAM Money is offered by Ara Financial Services, an AMFI-registered mutual fund distributor. Our human guidance is about the mutual fund schemes we distribute and whether they suit your goal, time horizon and comfort with risk. We do not hold ourselves out as a separate investment advisory service.</p>
+            <div class="how__actions">
+              <a class="btn btn--blue" href="#calculators">Try the calculators</a>
+            </div>
+          </div>
+
+          <figure class="how__media" data-how-anim data-anim="assets/how/tvam-app-reveal.webp" data-start="assets/how/tvam-app-reveal-start.webp" data-end="assets/how/tvam-app-reveal-end.webp" data-anim-ms="2240">
+            <img src="assets/how/tvam-app-reveal-start.webp" width="362" height="284" alt="An orange book opens and a hand lifts a phone showing the TVAM Money logo." decoding="async">
+          </figure>
+        </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ol class="steps" data-steps>
+          <li class="step" style="--i: 0">
+            <span class="step__no" aria-hidden="true">01</span>
+            <h3 class="step__title">Define your goal</h3>
+            <p class="step__text">What the money is for and when you need it.</p>
+          </li>
+          <li class="step" style="--i: 1">
+            <span class="step__no" aria-hidden="true">02</span>
+            <h3 class="step__title">Understand risk</h3>
+            <p class="step__text">See how a fund can move and how that fits your comfort.</p>
+          </li>
+          <li class="step" style="--i: 2">
+            <span class="step__no" aria-hidden="true">03</span>
+            <h3 class="step__title">Explore suitable schemes</h3>
+            <p class="step__text">A short list with why each fits and what it costs.</p>
+          </li>
+          <li class="step" style="--i: 3">
+            <span class="step__no" aria-hidden="true">04</span>
+            <h3 class="step__title">Make an informed decision</h3>
+            <p class="step__text">Ask questions, compare, then invest if it suits you.</p>
+          </li>
+          <li class="step" style="--i: 4">
+            <span class="step__no" aria-hidden="true">05</span>
+            <h3 class="step__title">Review periodically</h3>
+            <p class="step__text">Revisit as markets or your goals change.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="container">
+        <hr class="how__rule">
+
+        <div class="how__lists" data-lists>
+          <div class="how__list">
+            <h3 class="how__list-title">You can expect</h3>
+            <ul class="how__items">
+              <li>Human guidance from Ara</li>
+              <li>Reasons and costs in plain words</li>
+              <li>Risk discussed before return</li>
+            </ul>
+          </div>
+          <div class="how__list how__list--not">
+            <h3 class="how__list-title">We will not</h3>
+            <ul class="how__items">
+              <li>Promise returns</li>
+              <li>Rush you</li>
+              <li>Present an estimate as a certainty</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What a decision costs (#costs): animated vector scene + four cost cards on blue -->
+    <section class="costs" id="costs" aria-labelledby="costs-title">
+      <svg class="costs__mesh" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="costDots" width="26" height="26" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1.3" fill="currentColor"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#costDots)"/>
+      </svg>
+
+      <div class="container">
+        <div class="costs__head">
+          <div class="costs__intro">
+            <p class="costs__eyebrow">What will this cost me?</p>
+            <h2 class="costs__title" id="costs-title"><span class="costs__line">Some costs are printed.</span> <span class="costs__line">Some are not.</span></h2>
+          </div>
+          <p class="costs__lead">Knowing both helps you decide with your eyes open.</p>
+        </div>
+
+        <div class="costs__body">
+          <figure class="vector-stage" data-vector-stage aria-label="Animated illustration: a person reads a printed cost sheet while orange rupee coins rise from the unprinted opportunity-cost line and fade, never billed.">
+            <svg class="vector-stage__art" viewBox="0 50 560 380" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="vCoinGrad" x1="76" y1="204" x2="148" y2="288" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF914F"/>
+                  <stop offset="1" stop-color="#F06321"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Drafting guides -->
+              <g fill="none" stroke="#FFFFFF">
+                <circle cx="112" cy="246" r="128" stroke-opacity="0.07"/>
+                <circle cx="112" cy="246" r="192" stroke-opacity="0.05"/>
+                <path d="M40 402H528" stroke-opacity="0.14" stroke-linecap="round"/>
+                <path d="M112 62V430" stroke-opacity="0.08" stroke-linecap="round"/>
+                <g stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M46 82h12M52 76v12"/>
+                  <path d="M506 422h12M512 416v12"/>
+                </g>
+              </g>
+
+              <!-- Orbiting vector dots -->
+              <g class="v-orbit">
+                <circle cx="176" cy="246" r="4" fill="#FFFFFF" fill-opacity="0.85"/>
+                <circle cx="48" cy="246" r="3" fill="#F06321"/>
+              </g>
+
+              <!-- The money: a large orange coin -->
+              <g class="v-bigcoin-wrap">
+                <g class="v-bigcoin">
+                  <circle cx="112" cy="246" r="44" fill="url(#vCoinGrad)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+                  <circle cx="112" cy="246" r="33" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.4"/>
+                  <path d="M94 219H130M94 229H122M94 219c14 0 24 5 24 15s-10 15-24 15M104 249l24 24" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+
+              <!-- The human beat: reads the printed bill, then looks up and points at what never gets billed -->
+              <g class="v-person">
+                <ellipse cx="196" cy="404" rx="36" ry="5" fill="#05152E" fill-opacity="0.3"/>
+
+                <path d="M183 258C175 270 169 286 173 300" stroke="#C4D6EE" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="173.5" cy="303" r="5" fill="#E3EAF3"/>
+
+                <path d="M187 328L184 396" stroke="#C4D6EE" stroke-width="12" stroke-linecap="round"/>
+                <path d="M203 328L207 396" stroke="#E3EAF3" stroke-width="12" stroke-linecap="round"/>
+                <path d="M177 400h15M202 400h15" stroke="#E3EAF3" stroke-width="6.5" stroke-linecap="round"/>
+
+                <path d="M181 255C181 248 185 244 191 244H204C210 244 214 248 214 255L212 320C212 327 208 331 202 331H192C186 331 182 327 182 320Z" fill="#E8F0FA"/>
+                <path d="M197 252V272" stroke="#AFC4E0" stroke-width="1.6" stroke-linecap="round"/>
+
+                <rect x="192" y="231" width="9" height="15" rx="4.5" fill="#DCE8F6"/>
+
+                <!-- orange scarf: the brand accent moved from face to collar -->
+                <path d="M186 241c6 4 14 4 20 0l3 5c-7 5-17 5-25 1z" fill="#F06321"/>
+                <path d="M188 246l-5 10 7-2.5z" fill="#D9531A"/>
+
+                <g class="v-head">
+                  <circle cx="197" cy="220" r="17" fill="#F6FAFF"/>
+                  <circle cx="186" cy="222" r="3.2" fill="#E3EAF3"/>
+                  <path d="M181 224c-3-13 6-22 18-22 9 0 16 6 17 15-4-4-9-6-14-6-8 0-14 4-18 10-1 2-2 3-3 3z" fill="#0C2748"/>
+                  <g class="v-eye"><circle cx="204.4" cy="222.4" r="1.9" fill="#0C2748"/></g>
+                  <path d="M197.6 213.4c3.6-1.6 7.4-1.3 10.8.5" stroke="#0C2748" stroke-width="1.7" stroke-linecap="round"/>
+                  <path class="v-mouth" d="M201.4 230.2c2.2 2.4 5.2 2.6 7.8.6" stroke="#0C2748" stroke-width="1.7" stroke-linecap="round"/>
+                </g>
+
+                <g class="v-arm">
+                  <path d="M210 255C219 264 227 272 233 273C241 271 246 258 249 246" stroke="#E8F0FA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="250.5" cy="240.5" r="6" fill="#F6FAFF"/>
+                  <path d="M253 237.5L257 229.5" stroke="#F6FAFF" stroke-width="4.8" stroke-linecap="round"/>
+                  <path d="M250 244L254.5 247.5" stroke="#F6FAFF" stroke-width="4" stroke-linecap="round"/>
+                </g>
+
+                <g class="v-rays">
+                  <path d="M222 198l7-6M226 206l9-1M226 214l7 4" stroke="#FFC9A6" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- Printed statement -->
+              <g transform="rotate(2.4 400 238)">
+                <g class="v-bill">
+                  <rect x="286" y="78" width="244" height="346" rx="16" fill="#071B38" fill-opacity="0.42"/>
+                  <rect x="278" y="64" width="244" height="346" rx="16" fill="#FFFFFF"/>
+
+                  <rect x="296" y="86" width="12" height="12" rx="2.5" fill="none" stroke="#144B94" stroke-width="1.5"/>
+                  <path d="M299 90h6M299 93.5h4" stroke="#144B94" stroke-width="1.3" stroke-linecap="round"/>
+                  <text x="316" y="96.5" fill="#4A5A70" font-family="Figtree, system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6">COST SHEET</text>
+                  <path d="M296 112H504" stroke="#E3EAF3"/>
+
+            <g class="v-row" style="--d: 260ms">
+              <text class="v-no" x="298" y="148">01</text>
+              <text class="v-title" x="322" y="148">Expense ratio</text>
+              <rect x="470" y="133" width="30" height="20" rx="5" fill="none" stroke="#0C2748" stroke-width="1.3"/>
+              <path class="v-tick" style="--d: 560ms" d="M478.4 143l3.6 3.8 7.2-8.8"/>
+              <rect class="v-bar" x="322" y="158" width="158" height="4" rx="2"/>
+              <rect class="v-bar v-bar--soft" x="322" y="168" width="112" height="4" rx="2"/>
+            <path d="M296 188H504" stroke="#E9EEF5"/>
+            </g>
+            <g class="v-row" style="--d: 410ms">
+              <text class="v-no" x="298" y="210">02</text>
+              <text class="v-title" x="322" y="210">Exit load</text>
+              <rect x="470" y="195" width="30" height="20" rx="5" fill="none" stroke="#0C2748" stroke-width="1.3"/>
+              <path class="v-tick" style="--d: 650ms" d="M478.4 205l3.6 3.8 7.2-8.8"/>
+              <rect class="v-bar" x="322" y="220" width="78" height="4" rx="2"/>
+              <rect class="v-bar v-bar--soft" x="322" y="230" width="0" height="4" rx="2"/>
+            <path d="M296 250H504" stroke="#E9EEF5"/>
+            </g>
+            <g class="v-row" style="--d: 560ms">
+              <text class="v-no" x="298" y="272">03</text>
+              <text class="v-title" x="322" y="272">Tax on gains</text>
+              <rect x="470" y="257" width="30" height="20" rx="5" fill="none" stroke="#0C2748" stroke-width="1.3"/>
+              <path class="v-tick" style="--d: 740ms" d="M478.4 267l3.6 3.8 7.2-8.8"/>
+              <rect class="v-bar" x="322" y="282" width="130" height="4" rx="2"/>
+              <rect class="v-bar v-bar--soft" x="322" y="292" width="86" height="4" rx="2"/>
+            </g>
+
+                  <!-- The line that never prints -->
+                  <g class="v-ghost">
+                    <rect class="v-ghost-box" x="294" y="326" width="212" height="62" rx="10"/>
+                    <text class="v-no" x="308" y="354" fill="#B8450F">04</text>
+                    <text class="v-title" x="332" y="354">Opportunity cost</text>
+                    <path d="M332 366h90" stroke="#F06321" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Ghost coins lifting off the unprinted line, drifting up and fading unrealized -->
+              <g>
+                <g transform="translate(430 396)">
+                  <g class="coin" style="--dx: 34px; --dy: -120px; --sx: -6px; --delay: 300ms">
+                    <circle class="coin__ring" r="13"/>
+                    <text class="coin__sym" x="0" y="0.5" font-size="14">&#8377;</text>
+                  </g>
+                </g>
+                <g transform="translate(468 398)">
+                  <g class="coin" style="--dx: 46px; --dy: -170px; --sx: 6px; --delay: 1400ms">
+                    <circle class="coin__ring" r="11"/>
+                    <text class="coin__sym" x="0" y="0.4" font-size="12">&#8377;</text>
+                  </g>
+                </g>
+                <g transform="translate(492 392)">
+                  <g class="coin" style="--dx: 32px; --dy: -196px; --sx: 4px; --delay: 2500ms">
+                    <circle class="coin__ring" r="9.5"/>
+                    <text class="coin__sym" x="0" y="0.4" font-size="10.5">&#8377;</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <figcaption class="vector-stage__caption">
+              <span class="vector-stage__key">Printed</span>
+              <span class="vector-stage__key vector-stage__key--ghost">Not on the bill</span>
+            </figcaption>
+          </figure>
+
+        <div class="costs__side">
+          <ol class="cost-cards">
+          <li class="cost-card">
+            <div class="cost-card__top">
+              <span class="cost-card__no" aria-hidden="true">01</span>
+              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 17.5l11-11"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></span>
+            </div>
+            <h3 class="cost-card__title">Expense ratio</h3>
+            <p class="cost-card__desc">The yearly fee a fund charges, reflected in its NAV. In regular plans it includes distributor commission.</p>
+            <span class="cost-card__tag">Charged</span>
+          </li>
+          <li class="cost-card">
+            <div class="cost-card__top">
+              <span class="cost-card__no" aria-hidden="true">02</span>
+              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H13"/><path d="M10 12h9"/><path d="M16 9l3 3-3 3"/></svg></span>
+            </div>
+            <h3 class="cost-card__title">Exit load</h3>
+            <p class="cost-card__desc">A charge some schemes apply if you withdraw before a set period.</p>
+            <span class="cost-card__tag">Sometimes charged</span>
+          </li>
+          <li class="cost-card">
+            <div class="cost-card__top">
+              <span class="cost-card__no" aria-hidden="true">03</span>
+              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 18h16"/><path d="M5 14l4.5-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg></span>
+            </div>
+            <h3 class="cost-card__title">Tax on gains</h3>
+            <p class="cost-card__desc">Depends on the fund type, how long you hold and current law.</p>
+            <span class="cost-card__tag">Depends on you</span>
+          </li>
+          <li class="cost-card cost-card--ghost">
+            <div class="cost-card__top">
+              <span class="cost-card__no" aria-hidden="true">04</span>
+              <span class="cost-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21v-8"/><path d="M12 13l7-7"/><path d="M14.5 6H19v4.5"/><path d="M12 13L7.5 8.5" stroke-opacity="0.5"/><path d="M5.5 11L7.5 8.5 10 11" stroke-opacity="0.5"/></svg></span>
+            </div>
+            <h3 class="cost-card__title">Opportunity cost</h3>
+            <p class="cost-card__desc">What your money might have done in another suitable option.</p>
+            <span class="cost-card__tag">Not billed</span>
+          </li>
+          </ol>
+
+          <aside class="pay-card" id="commission-disclosure" aria-labelledby="pay-title">
+            <div class="pay-card__intro">
+              <p class="pay-card__kicker">Margin note</p>
+              <h3 class="pay-card__title" id="pay-title">Regular vs direct plans</h3>
+            </div>
+            <div class="pay-card__body">
+              <p class="pay-card__text">Ara Financial Services distributes regular plans and receives commission from fund houses. Direct plans are bought without a distributor, so their expense ratio is lower. Example: two plans of the same scheme may hold the same investments, but the regular plan carries distributor commission in its yearly fee.</p>
+              <a class="text-link" href="#faq">Read the FAQ on how Ara is paid</a>
+            </div>
+          </aside>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn (#learn): four short TVAM Money explainer clips -->
     <section class="learn" id="learn" aria-labelledby="learn-title">
       <div class="container">
         <div class="learn__head">
           <p class="learn__eyebrow">Learn</p>
           <h2 class="learn__title" id="learn-title">Understand before you act</h2>
-          <p class="learn__lead">One short clip at a time, so the numbers feel less abstract before you open the calculators.</p>
+          <p class="learn__lead">One short film from Ara Financial Services, plus quick TVAM Money clips on SIPs, goals, costs and risk, so the numbers feel less abstract before you open the calculators.</p>
         </div>
 
-        <!-- Film: "Guiding You to Financial Freedom" by Ara Financial Services (youtu.be/6P_9svoEtow), self-hosted so no YouTube frame is loaded. Only the poster shows until the frame reaches the middle of the viewport, then the film starts muted. 1080p desktop, 720p small screens or Save-Data. Replace with the approved master when supplied. -->
+        <div class="learn__topics" role="tablist" aria-label="Choose a learning clip" data-learn-topics>
+          <button class="learn__topic is-active" type="button" role="tab" aria-selected="true" data-learn-topic="film">Guiding you to financial freedom</button>
+          <button class="learn__topic" type="button" role="tab" aria-selected="false" data-learn-topic="sip">What is a SIP?</button>
+          <button class="learn__topic" type="button" role="tab" aria-selected="false" data-learn-topic="goal">How goal-based investing works</button>
+          <button class="learn__topic" type="button" role="tab" aria-selected="false" data-learn-topic="costs">Understanding mutual fund costs</button>
+          <button class="learn__topic" type="button" role="tab" aria-selected="false" data-learn-topic="risk">Why risk matters</button>
+        </div>
+
+        <!-- Self-hosted clips: the Ara film followed by four short TVAM explainers. Only the poster shows until the frame nears the viewport, then the chosen clip plays muted from the start. -->
         <div class="learn__frame is-paused is-muted" data-learn>
           <div class="learn__stage">
             <video class="learn__video" data-learn-video width="1920" height="1080" muted playsinline preload="none" controls poster="assets/learn/learn-poster.webp" aria-label="Guiding You to Financial Freedom: an introduction to Ara Financial Services and its YouTube channel">
-              <source data-learn-source src="assets/learn/learn-film-1080.mp4" data-src1080="assets/learn/learn-film-1080.mp4" data-src720="assets/learn/learn-film-720.mp4" type="video/mp4">
+              <source data-learn-source src="assets/learn/learn-film-1080.mp4" type="video/mp4">
               Your browser cannot play this video. <a href="assets/learn/learn-film-1080.mp4">Download the film</a>.
             </video>
 
             <span class="learn__hit" data-learn-hit aria-hidden="true"></span>
 
-            <button class="learn__sound" type="button" data-learn-sound aria-label="Unmute video">
-              <svg class="ico ico--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
-              <svg class="ico ico--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path></svg>
-            </button>
-
             <button class="learn__center" type="button" data-learn-play aria-label="Play video">
               <svg class="ico--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z"></path></svg>
               <svg class="ico--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2"></rect></svg>
             </button>
-
-            <div class="learn__cursor" data-learn-pill data-show="false" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
-              <span>Tap to unmute</span>
-            </div>
           </div>
 
           <div class="learn__panel" data-learn-panel>
             <div class="learn__meta">
-              <p class="learn__kicker">Ara Financial Services film &middot; 1 min 26 sec</p>
-              <a class="learn__channel" href="https://www.youtube.com/@arafinserv" target="_blank" rel="noopener noreferrer" aria-label="Ara Finserv on YouTube (opens in a new tab)">
-                Ara Finserv on YouTube
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
-              </a>
+              <p class="learn__kicker" data-learn-kicker>Ara Financial Services film &middot; 1 min 26 sec</p>
             </div>
-            <h3 class="learn__panel-title">Guiding you to financial freedom</h3>
-            <p class="learn__excerpt" id="learn-excerpt">A short introduction to Ara Financial Services and its YouTube channel.</p>
+            <h3 class="learn__panel-title" data-learn-title>Guiding you to financial freedom</h3>
+            <p class="learn__excerpt" id="learn-excerpt" data-learn-excerpt>A short introduction to Ara Financial Services and its YouTube channel.</p>
             <div class="learn__more" id="learn-more" data-learn-more>
-              <div class="learn__more-in">
+              <div class="learn__more-in" data-learn-more-in>
                 <p>In simple language, it explains what the channel covers: investing, goals, educational content around money, and practical explanations for anyone starting out or reviewing what they already hold.</p>
                 <p>It also carries a word of caution: the channel&rsquo;s content is for general awareness and education only, not a recommendation to buy, sell or hold any product.</p>
               </div>
@@ -6523,169 +6711,14 @@
       </div>
     </section>
 
-    <!-- Testimonials (#testimonial): real words from Ara Financial Services clients, trimmed to short passages; photos from arafinserv.com -->
-    <section class="testimonial" id="testimonial" aria-labelledby="testimonial-title">
-      <div class="container">
-        <header class="testimonial__head">
-          <p class="testimonial__eyebrow">Voices</p>
-          <h2 class="testimonial__title" id="testimonial-title">What clients say</h2>
-          <p class="testimonial__lead">Real words from people who invest with Ara Financial Services.</p>
-        </header>
-
-        <div class="testimonial__stage" data-testimonial-stage>
-          <div class="testimonial__viewport" data-testimonial-viewport tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
-            <ul class="testimonial__track" data-testimonial-track>
-              <li class="testimonial__slide is-active" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/prashant-admane.jpg" alt="" width="275" height="310" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">The way the Ara team deals with people is very impressive. The team gives individual attention and provides timely resolution to our queries. Their professional approach of updating market status every day and providing a summary of our investments every week made me fan of Ara.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Prashant Admane</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/s-k-sharma.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">I have received investment related services from ARA Financial Services for more than a decade. In my experience their services are prompt and earnest, I take my own decisions regarding investments however I find their inputs valuable and worth considering.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">S.K. Sharma</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/aviroop-sengupta.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">Reliable, Transparent and Accountable.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Aviroop Sengupta</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/vaibhav-joshi.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">Good &amp; prompt services and candid feedback on the queries gives further confidence. Discussions on investment strategies are always two ways with clear and good explanation.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Vaibhav Joshi</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/satish-shinde.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">Ara is a complete platform for investors. It is on the right path to create a wealth for you.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Satish Shinde</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/royden-dsouza.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">Ara financial services is very professional firm who give immense value addition for your investments. I'm personally invested with them with my investment manager Mr Pratik Vora.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Royden Dsouza</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/vasu-chabbra.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">Ara is indeed a great platform for investment. I love the fact that there are so many options for Mutual Funds on their platform.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Vasu Chabbra</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait">
-                      <img src="assets/testimonials/mou-senroy.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">Well I have been investing through Ara for few years and I would say that this has been always a hassle free journey with them. Timely updates, monthly statements/reports, current market updates.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Mou SenRoy</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-              <li class="testimonial__slide" data-testimonial-slide>
-                <figure class="testimonial__card">
-                  <div class="testimonial__photo-wrap">
-                    <div class="testimonial__portrait" aria-hidden="true">
-                      <span class="testimonial__initials">AC</span>
-                    </div>
-                  </div>
-                  <div class="testimonial__panel">
-                    <p class="testimonial__tag">In their words</p>
-                    <blockquote class="testimonial__quote">I came to know about Ara through my colleague. I am very happy to be associated with them for the past 2.5 years. They understand our requirements well and are extremely professional in regards to the service they provide.</blockquote>
-                    <figcaption class="testimonial__who"><span class="testimonial__name">Akshay C</span></figcaption>
-                  </div>
-                </figure>
-              </li>
-            </ul>
-            <span class="testimonial__spark" aria-hidden="true"></span>
-          </div>
-
-          <div class="testimonial__controls">
-            <button class="testimonial__nav testimonial__nav--prev" type="button" data-testimonial-prev aria-label="Previous testimonial">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-            </button>
-            <div class="testimonial__dots" data-testimonial-dots role="tablist" aria-label="Testimonial slides"></div>
-            <button class="testimonial__nav testimonial__nav--next" type="button" data-testimonial-next aria-label="Next testimonial">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About (#about): platform intro with the two Ara Financial Services people -->
+    <!-- About (#about): why TVAM Money exists, with the two Ara Financial Services people -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="about__shell" data-about>
           <div class="about__details">
             <div class="about__detail is-active" id="about-intro" data-about-detail>
-              <h2 class="about__title" id="about-title">A new platform from Ara Financial Services</h2>
-              <p class="about__lead">TVAM Money is the investing platform of Ara Financial Services Pvt. Ltd., an AMFI-registered Mutual Fund Distributor (ARN-76035). The platform has its own name and approach; Ara is the registered firm responsible for it.</p>
+              <h2 class="about__title" id="about-title">Why TVAM Money exists</h2>
+              <p class="about__lead">Ara Financial Services Pvt. Ltd. is an AMFI-registered Mutual Fund Distributor (ARN-76035) that has been helping investors with mutual funds. TVAM Money was created as its own investing platform to make that goal-first guidance simpler and easier to start with: clear calculators, plain explanations and a guided path to suitable schemes. Ara remains the registered distributor behind TVAM Money and the people you can talk to.</p>
               <div class="about__actions">
                 <a class="about__link" href="https://arafinserv.com" target="_blank" rel="noopener noreferrer">
                   arafinserv.com
@@ -6697,7 +6730,6 @@
 
             <div class="about__detail" id="about-shreedhara" data-about-detail aria-hidden="true">
               <h3 class="about__name">Shreedhara R. Bhat</h3>
-              <p class="about__role">Founder &amp; Managing Director</p>
               <p class="about__bio">From a farming family in Udupi, Shreedhara began his career as a department-store counter salesman. He later worked in banking sales and customer service before founding Ara Financial Services.</p>
               <div class="about__actions">
                 <a class="about__link" href="https://www.linkedin.com/in/shreedharabhat/" target="_blank" rel="noopener noreferrer">
@@ -6711,7 +6743,6 @@
 
             <div class="about__detail" id="about-pratik" data-about-detail aria-hidden="true">
               <h3 class="about__name">Pratik R. Vora</h3>
-              <p class="about__role">Associate Partner</p>
               <p class="about__bio">Pratik holds an MBA from IBS Bengaluru and has worked in banking across sales, service, operations and client relationships. He is certified by FPSB India.</p>
               <div class="about__actions">
                 <a class="about__link" href="https://www.linkedin.com/in/pratikvora/" target="_blank" rel="noopener noreferrer">
@@ -6751,15 +6782,163 @@
       </div>
     </section>
 
+    <!-- Testimonials (#testimonial): approved words from clients of Ara Financial Services, attributed to Ara -->
+    <section class="testimonial" id="testimonial" aria-labelledby="testimonial-title">
+      <div class="container">
+        <header class="testimonial__head">
+          <p class="testimonial__eyebrow">Voices</p>
+          <h2 class="testimonial__title" id="testimonial-title">What Ara clients say</h2>
+          <p class="testimonial__lead">Approved words from clients of Ara Financial Services, the mutual fund distributor behind TVAM Money. These are not reviews of the TVAM Money app.</p>
+        </header>
+
+        <div class="testimonial__stage" data-testimonial-stage>
+          <div class="testimonial__viewport" data-testimonial-viewport tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials from Ara Financial Services">
+            <ul class="testimonial__track" data-testimonial-track>
+              <li class="testimonial__slide is-active" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/prashant-admane.jpg" alt="" width="275" height="310" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">The way the Ara team deals with people is very impressive. The team gives individual attention and provides timely resolution to our queries. Their professional approach of updating market status every day and providing a summary of our investments every week made me fan of Ara.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Prashant Admane</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/s-k-sharma.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">I have received investment related services from ARA Financial Services for more than a decade. In my experience their services are prompt and earnest, I take my own decisions regarding investments however I find their inputs valuable and worth considering.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">S.K. Sharma</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/aviroop-sengupta.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">Reliable, Transparent and Accountable.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Aviroop Sengupta</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/vaibhav-joshi.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">Good &amp; prompt services and candid feedback on the queries gives further confidence. Discussions on investment strategies are always two ways with clear and good explanation.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Vaibhav Joshi</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/satish-shinde.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">Ara is a complete platform for investors. It is on the right path to create a wealth for you.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Satish Shinde</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/royden-dsouza.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">Ara financial services is very professional firm who give immense value addition for your investments. I'm personally invested with them with my investment manager Mr Pratik Vora.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Royden Dsouza</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/vasu-chabbra.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">Ara is indeed a great platform for investment. I love the fact that there are so many options for Mutual Funds on their platform.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Vasu Chabbra</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait">
+                      <img src="assets/testimonials/mou-senroy.jpg" alt="" width="275" height="310" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">Well I have been investing through Ara for few years and I would say that this has been always a hassle free journey with them. Timely updates, monthly statements/reports, current market updates.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Mou SenRoy</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+              <li class="testimonial__slide" data-testimonial-slide>
+                <figure class="testimonial__card">
+                  <div class="testimonial__photo-wrap">
+                    <div class="testimonial__portrait" aria-hidden="true">
+                      <span class="testimonial__initials">AC</span>
+                    </div>
+                  </div>
+                  <div class="testimonial__panel">
+                    <p class="testimonial__tag">Ara Financial Services client</p>
+                    <blockquote class="testimonial__quote">I came to know about Ara through my colleague. I am very happy to be associated with them for the past 2.5 years. They understand our requirements well and are extremely professional in regards to the service they provide.</blockquote>
+                    <figcaption class="testimonial__who"><span class="testimonial__name">Akshay C</span></figcaption>
+                  </div>
+                </figure>
+              </li>
+            </ul>
+            <span class="testimonial__spark" aria-hidden="true"></span>
+          </div>
+
+          <div class="testimonial__controls">
+            <button class="testimonial__nav testimonial__nav--prev" type="button" data-testimonial-prev aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <div class="testimonial__dots" data-testimonial-dots role="tablist" aria-label="Testimonial slides"></div>
+            <button class="testimonial__nav testimonial__nav--next" type="button" data-testimonial-next aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ (#faq): questions as outgoing bubbles, answers as replies from the TVAM Money app logo -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="faq__bg" aria-hidden="true">
-        <span class="faq__shape faq__shape--ring"></span>
-        <span class="faq__shape faq__shape--arc"></span>
-        <span class="faq__shape faq__shape--dots"></span>
-        <span class="faq__shape faq__shape--frame"></span>
-        <span class="faq__shape faq__shape--dot"></span>
-      </div>
       <div class="container">
         <div class="faq__grid">
           <header class="faq__heading">
@@ -6785,6 +6964,51 @@
 
             <details class="faq-item">
               <summary class="faq-item__q">
+                <span>Who is TVAM Money for?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>TVAM Money is for anyone who wants a clearer, goal-first way to invest in mutual funds, whether you are starting out or reviewing existing investments. It is especially suited to people planning goals such as buying a home, taking a trip, getting married or building long-term wealth, and who want to understand risk, costs and suitable schemes before deciding.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>How is it different from other investing apps?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>TVAM Money starts with your goal, time horizon and comfort with risk instead of leading with returns or a long list of funds. It explains suitable schemes in plain words, shows costs clearly and gives you human guidance through Ara Financial Services, an AMFI-registered mutual fund distributor. The app is in development; the calculators and learning clips are available now.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                <span>How does goal-based investing work?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>You define what the money is for and when you need it, understand how much risk you can take, explore schemes that suit that goal and review periodically. The time horizon and your risk comfort guide the choice, so short-term and long-term goals are not treated the same.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
                 <span>How is it related to Ara Financial Services?</span>
                 <span class="faq-item__icon" aria-hidden="true"></span>
               </summary>
@@ -6800,6 +7024,21 @@
 
             <details class="faq-item">
               <summary class="faq-item__q">
+                <span>What guidance is available?</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__body">
+                <div class="faq-item__answer">
+                  <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                  <div class="faq-item__bubble">
+                    <p>Human guidance is available through Ara Financial Services in its role as a mutual fund distributor. It covers understanding your goal and risk comfort, explaining why a mutual fund scheme we distribute may suit you, what it costs and how it can move. It is not a separate investment advisory or portfolio management service, and we do not promise returns or protection from loss.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
                 <span>Does TVAM Money give personal fund recommendations?</span>
                 <span class="faq-item__icon" aria-hidden="true"></span>
               </summary>
@@ -6807,7 +7046,7 @@
                 <div class="faq-item__answer">
                   <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
                   <div class="faq-item__bubble">
-                    <p>No. TVAM Money does not offer personalised portfolio reviews or pick products for you. Any guidance is about the mutual fund schemes we distribute and whether they fit your goal, your time horizon and your comfort with risk. It is not a recommendation to buy any other product.</p>
+                    <p>No. TVAM Money does not offer personalised portfolio reviews or pick products outside the mutual fund schemes we distribute. Any guidance is about those schemes and whether they fit your goal, your time horizon and your comfort with risk.</p>
                   </div>
                 </div>
               </div>
@@ -6903,7 +7142,7 @@
               </div>
             </details>
 
-            <details class="faq-item">
+            <details class="faq-item" id="privacy">
               <summary class="faq-item__q">
                 <span>Do I have to share my email?</span>
                 <span class="faq-item__icon" aria-hidden="true"></span>
@@ -6912,7 +7151,7 @@
                 <div class="faq-item__answer">
                   <img class="faq-item__avatar" src="assets/brand/tvam-money-mark-tile.png" width="141" height="142" alt="" aria-hidden="true" loading="lazy" decoding="async">
                   <div class="faq-item__bubble">
-                    <p>We do not ask for your email on this site today, and the calculators do not need it. If we add an optional email feature, it will be off by default and explained in our privacy notice first. We would use your address only for what you asked for, such as sending an estimate, and never add you to a mailing list without consent.</p>
+                    <p>No. The calculators work without an email address, and nothing you type into them is stored. Sharing your email for app launch updates is optional; we use it only to tell you when the TVAM Money app launches. Emailing a calculator result to yourself is also optional and happens only when you ask for it.</p>
                   </div>
                 </div>
               </div>
@@ -6920,24 +7159,43 @@
           </div>
         </div>
       </div>
+      <button class="faq__skip" type="button" data-faq-skip data-dir="down" aria-label="Skip FAQ to the next section">
+        <span>Skip FAQ</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>
+      </button>
     </section>
 
-    <section class="closing" id="closing" aria-labelledby="closing-title">
-      <div class="container">
-        <div class="closing__card">
-          <img class="closing__art" src="assets/app/launch-banner-right.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
-          <div class="closing__panel">
-            <h2 class="closing__title" id="closing-title">The TVAM Money app is <em>in development.</em></h2>
-            <p class="closing__lead">Until it arrives, use the calculators and learn at your pace. No account or sign-up is needed to use them.</p>
-            <div class="closing__actions">
-              <a class="btn btn--blue" href="#calculators">Try the calculators</a>
-              <button class="btn closing__btn" type="button" data-updates-open aria-haspopup="dialog" aria-controls="updates-dialog">Get launch updates</button>
+    <!-- App notification (#app): single invitation for optional launch-update emails -->
+    <section class="launch" id="app" aria-labelledby="launch-title" data-launch>
+      <div class="launch__track">
+        <div class="launch__stage">
+          <div class="launch__frame" data-launch-frame>
+            <img class="launch__media" data-launch-media src="assets/app/register-notify-2.webp" width="1402" height="1122" alt="" decoding="async">
+            <div class="launch__scrim" data-launch-scrim aria-hidden="true"></div>
+          </div>
+          <div class="launch__overlay" data-launch-overlay>
+            <div class="container">
+              <div class="launch__head">
+                <h2 class="launch__title" id="launch-title">Get app launch updates.</h2>
+                <p class="launch__lead">Leave your email and we'll write once when the TVAM Money app is ready. Sharing it is optional; the calculators and learning clips are free to use without it.</p>
+              </div>
+            </div>
+            <div class="container">
+              <div class="launch__foot">
+                <form class="launch__form" data-launch-form novalidate>
+                  <label class="sr-only" for="launch-email">Email address</label>
+                  <input class="launch__input" id="launch-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="launch-status launch-note">
+                  <button class="launch__btn" type="submit">Notify me</button>
+                </form>
+                <p class="launch__status" id="launch-status" role="status" aria-live="polite" data-launch-status></p>
+                <p class="launch__note" id="launch-note">Optional. We'll only use this address to tell you when the app launches.</p>
+              </div>
             </div>
           </div>
+          <div class="launch__hint" data-launch-hint aria-hidden="true">Scroll to register <span>&darr;</span></div>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
@@ -6950,16 +7208,16 @@
             </span>
           </a>
           <p class="site-footer__reg">Ara Financial Services Pvt. Ltd. — AMFI-registered Mutual Fund Distributor. ARN-76035.</p>
-          <p class="site-footer__tagline">See the whole picture before you invest.</p>
+          <p class="site-footer__tagline">Guided mutual fund investing, built around your goals.</p>
         </div>
 
         <nav class="site-footer__col" aria-labelledby="footer-explore">
           <h2 class="site-footer__heading" id="footer-explore">Explore</h2>
           <ul class="site-footer__links">
             <li><a class="site-footer__link" href="#why">Why TVAM</a></li>
-            <li><a class="site-footer__link" href="#costs">Costs</a></li>
-            <li><a class="site-footer__link" href="#how">How it works</a></li>
             <li><a class="site-footer__link" href="#calculators">Calculators</a></li>
+            <li><a class="site-footer__link" href="#how">How it works</a></li>
+            <li><a class="site-footer__link" href="#costs">Costs</a></li>
             <li><a class="site-footer__link" href="#learn">Learn</a></li>
             <li><a class="site-footer__link" href="#about">About</a></li>
             <li><a class="site-footer__link" href="#faq">FAQ</a></li>
@@ -6973,32 +7231,18 @@
             <li><a href="mailto:ara@arafinserv.com">ara@arafinserv.com</a></li>
             <li><a href="tel:+918040981827">080 40981827</a> · Mon–Fri, 9.30 am–5.30 pm</li>
             <li>S-05, Concourse, Lower Ground Floor, ITPB, Whitefield, Bengaluru – 560066</li>
-            <li><a href="https://www.youtube.com/@arafinserv" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__base">
         <p class="site-footer__disclaimer">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
+        <p class="site-footer__legal"><a href="#commission-disclosure">Commission disclosure</a> · <a href="#privacy">Privacy</a></p>
         <p class="site-footer__copy">© 2026 TVAM Money</p>
       </div>
     </div>
   </footer>
 
-  <dialog class="updates" id="updates-dialog" aria-labelledby="updates-title" data-updates-dialog>
-    <div class="updates__inner">
-      <button class="updates__close" type="button" aria-label="Close" data-updates-close>&times;</button>
-      <h2 class="updates__title" id="updates-title">Get launch updates</h2>
-      <p class="updates__lead">Leave your email and we'll write once when the TVAM Money app is ready for you. Until then, use the calculators and learn at your pace.</p>
-      <form class="updates__form" data-updates-form novalidate>
-        <label class="sr-only" for="updates-email">Email address</label>
-        <input class="updates__input" id="updates-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="updates-status updates-note">
-        <button class="btn btn--blue updates__submit" type="submit">Notify me</button>
-      </form>
-      <p class="updates__status" id="updates-status" role="status" aria-live="polite" data-updates-status></p>
-      <p class="updates__note" id="updates-note">We'll only use this address to tell you when the app launches.</p>
-    </div>
-  </dialog>
 
   <script>
     (() => {
@@ -7186,23 +7430,56 @@
         const ratio = 1402 / 1122;
         const phoneTop = 213;
         const logoBottom = 700;
-        const applyLaunch = () => {
+        let launchMetrics = null;
+
+        const measureLaunch = () => {
           const vw = document.documentElement.clientWidth;
           const vh = window.innerHeight;
           const compact = vw < 720;
-          const startW = Math.min(vw * (compact ? 0.82 : 0.44), vh * 0.7 * ratio);
-          // At full bleed, fit the phone + logo between the lead and the form; leftover blue stays on the sides.
-          const leadBottom = overlay.offsetTop + lead.offsetTop + lead.offsetHeight;
-          const formTop = overlay.offsetTop + form.offsetTop;
+          const splitStart = vw >= 760 && vh >= 520;
+          let startRect = null;
+          if (splitStart) {
+            overlay.classList.add('is-start');
+            const cs = getComputedStyle(overlay);
+            const padL = parseFloat(cs.paddingLeft) || 0;
+            const gap = parseFloat(cs.columnGap) || 0;
+            const headBox = overlay.querySelector('.container');
+            const overlayLeft = overlay.getBoundingClientRect().left;
+            const rightLeft = headBox ? headBox.getBoundingClientRect().left - overlayLeft : vw / 2;
+            const leftColW = Math.max(120, rightLeft - gap - padL);
+            const startW = Math.min(leftColW, 520, Math.max(180, vh - 190) * ratio);
+            const startH = startW / ratio;
+            startRect = {
+              left: padL + (leftColW - startW) / 2,
+              top: (vh - startH) / 2,
+              width: startW,
+              height: startH
+            };
+            overlay.classList.remove('is-start');
+          }
+          // Full-bleed end state: fit the phone + logo between the lead and the form
+          const overlayBox = overlay.getBoundingClientRect();
+          const leadBottom = lead.getBoundingClientRect().bottom - overlayBox.top;
+          const formTop = form.getBoundingClientRect().top - overlayBox.top;
           const gapTop = compact ? 18 : 22;
           const gapBottom = compact ? 14 : 12;
           const room = formTop - gapBottom - (leadBottom + gapTop);
           const cover = Math.max(vw / 1402, vh / 1122);
           const endW = 1402 * Math.max(0.1, Math.min(room / (logoBottom - phoneTop), cover));
-          const endH = endW / ratio;
-          const endLeft = (vw - endW) / 2;
-          const endTop = leadBottom + gapTop - phoneTop * (endW / 1402);
+          launchMetrics = {
+            vw, vh, compact, splitStart, startRect,
+            endW,
+            endH: endW / ratio,
+            endLeft: (vw - endW) / 2,
+            endTop: leadBottom + gapTop - phoneTop * (endW / 1402)
+          };
+        };
+
+        const applyLaunch = () => {
+          if (!launchMetrics) measureLaunch();
+          const { vw, vh, compact, splitStart, startRect, endW, endH, endLeft, endTop } = launchMetrics;
           if (reduceMotion.matches) {
+            overlay.classList.remove('is-start');
             launch.classList.add('is-static');
             frame.style.clipPath = 'none';
             media.style.width = `${endW}px`;
@@ -7219,28 +7496,48 @@
           const rect = launch.getBoundingClientRect();
           const p = clamp01(-rect.top / Math.max(1, vh * 1.3));
           const e = smooth(0, 1, p);
-          const startH = startW / ratio;
-          const startTop = (vh - startH) / 2;
-          const clipW = startW + (vw - startW) * e;
-          const clipH = startH + (vh - startH) * e;
-          const left = (vw - clipW) / 2;
-          const top = (vh - clipH) / 2;
-          frame.style.clipPath = `inset(${top}px ${left}px round ${24 * (1 - e)}px)`;
+          let startLeft;
+          let startTop;
+          let startW;
+          let startH;
+          if (splitStart) {
+            ({ left: startLeft, top: startTop, width: startW, height: startH } = startRect);
+          } else {
+            startW = Math.min(vw * (compact ? 0.82 : 0.44), vh * 0.7 * ratio);
+            startH = startW / ratio;
+            startLeft = (vw - startW) / 2;
+            startTop = (vh - startH) / 2;
+          }
+          const clipTop = startTop * (1 - e);
+          const clipRight = (vw - (startLeft + startW)) * (1 - e);
+          const clipBottom = (vh - (startTop + startH)) * (1 - e);
+          const clipLeft = startLeft * (1 - e);
+          frame.style.clipPath = `inset(${clipTop}px ${clipRight}px ${clipBottom}px ${clipLeft}px round ${24 * (1 - e)}px)`;
           const w = startW + (endW - startW) * e;
           const h = w / ratio;
+          const ml = startLeft + (endLeft - startLeft) * e;
           const mt = startTop + (endTop - startTop) * e;
           media.style.width = `${w}px`;
           media.style.height = `${h}px`;
-          media.style.transform = `translate3d(${(vw - w) / 2}px, ${mt}px, 0)`;
+          media.style.transform = `translate3d(${ml}px, ${mt}px, 0)`;
           scrim.style.opacity = String(smooth(0.1, 0.9, p));
           if (hint) {
-            const gone = smooth(0, 0.1, p);
-            hint.style.opacity = String(1 - gone);
-            hint.style.transform = `translate(-50%, ${10 * gone}px)`;
+            if (splitStart) {
+              hint.style.opacity = '0';
+            } else {
+              const gone = smooth(0, 0.1, p);
+              hint.style.opacity = String(1 - gone);
+              hint.style.transform = `translate(-50%, ${10 * gone}px)`;
+            }
           }
-          const inn = smooth(0.66, 0.98, p);
+          // Split copy shows at the start and hands over to the full-bleed end copy
+          const inStart = splitStart && p < 0.5;
+          overlay.classList.toggle('is-start', inStart);
+          const inn = inStart ? 1 - smooth(0.015, 0.22, p) : smooth(0.66, 0.98, p);
           overlay.style.opacity = String(inn);
-          overlay.style.transform = `translate3d(0, ${18 * (1 - inn)}px, 0)`;
+          overlay.style.transform = inStart
+            ? `translate3d(0, ${-14 * (1 - inn)}px, 0)`
+            : `translate3d(0, ${18 * (1 - inn)}px, 0)`;
           overlay.style.pointerEvents = inn > 0.55 ? 'auto' : 'none';
         };
         let launchTick = false;
@@ -7249,11 +7546,12 @@
           launchTick = true;
           window.requestAnimationFrame(() => { launchTick = false; applyLaunch(); });
         };
+        const syncLaunch = () => { measureLaunch(); applyLaunch(); };
         window.addEventListener('scroll', queueLaunch, { passive: true });
-        window.addEventListener('resize', queueLaunch);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueLaunch);
-        window.addEventListener('load', queueLaunch);
-        applyLaunch();
+        window.addEventListener('resize', syncLaunch);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncLaunch);
+        window.addEventListener('load', syncLaunch);
+        syncLaunch();
       }
 
       /* Launch notification form: validate the address and confirm in place */
@@ -7304,12 +7602,16 @@
             const play = () => {
               if (howMedia.dataset.played) return;
               howMedia.dataset.played = '1';
-              const preload = new Image();
-              preload.onload = () => {
+              const anim = new Image();
+              const last = new Image();
+              anim.src = animSrc;
+              last.src = endSrc;
+              const ready = (el) => (typeof el.decode === 'function' ? el.decode().catch(() => {}) : Promise.resolve());
+              Promise.all([ready(anim), ready(last)]).then(() => {
                 img.src = animSrc;
-                window.setTimeout(() => { img.src = endSrc; }, totalMs + 180);
-              };
-              preload.src = animSrc;
+                /* Hold the final frame as a still just before the sequence ends */
+                window.setTimeout(() => { img.src = endSrc; }, Math.max(0, totalMs - 120));
+              });
             };
             const io = new IntersectionObserver((entries) => {
               entries.forEach((entry) => {
@@ -8128,63 +8430,96 @@
         });
       }
 
-      /* Learn: muted film, cursor-following tap-to-unmute hint, expandable description layer */
+      /* Learn: the Ara film plus four short TVAM clips, muted autoplay in view, topic switch and expandable notes */
       const learn = document.querySelector('[data-learn]');
       if (learn) {
         const stage = learn.querySelector('.learn__stage');
         const video = learn.querySelector('[data-learn-video]');
         const hit = learn.querySelector('[data-learn-hit]');
-        const soundBtn = learn.querySelector('[data-learn-sound]');
         const playBtn = learn.querySelector('[data-learn-play]');
-        const pill = learn.querySelector('[data-learn-pill]');
         const panel = learn.querySelector('[data-learn-panel]');
         const more = learn.querySelector('[data-learn-more]');
         const toggle = learn.querySelector('[data-learn-toggle]');
         const toggleLabel = learn.querySelector('[data-learn-toggle-label]');
         const source = learn.querySelector('[data-learn-source]');
-        const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
+        const topicsWrap = document.querySelector('[data-learn-topics]');
+        const topicBtns = topicsWrap ? Array.from(topicsWrap.querySelectorAll('[data-learn-topic]')) : [];
+        const kicker = learn.querySelector('[data-learn-kicker]');
+        const titleEl = learn.querySelector('[data-learn-title]');
+        const excerpt = learn.querySelector('[data-learn-excerpt]');
+        const moreIn = learn.querySelector('[data-learn-more-in]');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const clips = {
+          film: {
+            src: 'assets/learn/learn-film-1080.mp4',
+            srcSmall: 'assets/learn/learn-film-720.mp4',
+            poster: 'assets/learn/learn-poster.webp',
+            kicker: 'Ara Financial Services film \u00b7 1 min 26 sec',
+            title: 'Guiding you to financial freedom',
+            excerpt: 'A short introduction to Ara Financial Services and its YouTube channel.',
+            more: '<p>In simple language, it explains what the channel covers: investing, goals, educational content around money, and practical explanations for anyone starting out or reviewing what they already hold.</p><p>It also carries a word of caution: the channel\u2019s content is for general awareness and education only, not a recommendation to buy, sell or hold any product.</p>',
+            label: 'Guiding You to Financial Freedom: an introduction to Ara Financial Services and its YouTube channel'
+          },
+          sip: {
+            src: 'assets/learn/sip.mp4',
+            poster: 'assets/learn/sip-poster.webp',
+            kicker: 'TVAM Money explains \u00b7 Clip 2 of 5 \u00b7 13 sec',
+            title: 'What is a SIP?',
+            excerpt: 'A simple way to invest a fixed amount, regularly.',
+            more: '<p>A SIP, or Systematic Investment Plan, invests a fixed amount at regular intervals \u2014 weekly, monthly or quarterly. It builds discipline and spreads your purchases across market levels, so you do not have to time the market.</p><p>For education only. Mutual fund investments are subject to market risks.</p>',
+            label: 'What is a SIP? A short TVAM Money learning clip'
+          },
+          goal: {
+            src: 'assets/learn/goal.mp4',
+            poster: 'assets/learn/goal-poster.webp',
+            kicker: 'TVAM Money explains \u00b7 Clip 3 of 5 \u00b7 13 sec',
+            title: 'How goal-based investing works',
+            excerpt: 'Start with what the money is for.',
+            more: '<p>Define the goal and when you need the money, match it with your time horizon and comfort with risk, then explore suitable mutual fund schemes and review as things change.</p><p>Guidance is about the schemes Ara Financial Services distributes. Mutual fund investments are subject to market risks.</p>',
+            label: 'How goal-based investing works. A short TVAM Money learning clip'
+          },
+          costs: {
+            src: 'assets/learn/costs.mp4',
+            poster: 'assets/learn/costs-poster.webp',
+            kicker: 'TVAM Money explains \u00b7 Clip 4 of 5 \u00b7 13 sec',
+            title: 'Understanding mutual fund costs',
+            excerpt: 'What you pay shapes what you keep.',
+            more: '<p>The expense ratio is a yearly fee reflected in the fund\u2019s NAV; some schemes charge an exit load for early withdrawal. Tax depends on fund type and holding period, and opportunity cost is what your money might have done elsewhere.</p><p>Regular plans include distributor commission; direct plans are bought without a distributor.</p>',
+            label: 'Understanding mutual fund costs. A short TVAM Money learning clip'
+          },
+          risk: {
+            src: 'assets/learn/risk.mp4',
+            poster: 'assets/learn/risk-poster.webp',
+            kicker: 'TVAM Money explains \u00b7 Clip 5 of 5 \u00b7 13 sec',
+            title: 'Why risk matters',
+            excerpt: 'Mutual fund values can go up and down.',
+            more: '<p>Returns are not fixed: the value of your investment can rise or fall. A longer time horizon gives your investment more time to ride out short-term swings, but it does not remove risk.</p><p>Mutual fund investments are subject to market risks. Read all scheme related documents carefully.</p>',
+            label: 'Why risk matters. A short TVAM Money learning clip'
+          }
+        };
+        const clipSource = (clip) => (clip.srcSmall && (window.innerWidth < 900 || (navigator.connection && navigator.connection.saveData))) ? clip.srcSmall : clip.src;
+        let current = 'film';
+        let inView = false;
+        let loaded = false;
+        let manualPaused = false;
 
-        if (stage && video && hit && soundBtn && playBtn && pill && panel) {
+        if (stage && video && hit && playBtn && panel) {
           video.removeAttribute('controls');
           video.muted = true;
+          if (source) source.src = clipSource(clips.film);
 
-          /* 720p for small screens or Save-Data. Nothing is fetched until the frame nears the viewport. */
-          const pickSource = () => {
-            if (!source) return;
-            const connection = navigator.connection;
-            const lite = window.matchMedia('(max-width: 720px)').matches || !!(connection && connection.saveData);
-            const pick = lite ? source.dataset.src720 : source.dataset.src1080;
-            if (pick && source.getAttribute('src') !== pick) source.setAttribute('src', pick);
-          };
-          pickSource();
-
-          let loaded = false;
           const wake = () => {
             if (loaded) return;
             loaded = true;
-            pickSource();
             video.preload = 'auto';
             video.load();
-          };
-
-          let hovering = false;
-          let dismissed = false;
-          let manualPaused = false;
-
-          const updatePill = () => {
-            const show = !video.paused && video.muted && !dismissed && (hovering || coarse.matches);
-            pill.dataset.show = show ? 'true' : 'false';
           };
 
           const sync = () => {
             const paused = video.paused;
             learn.classList.toggle('is-paused', paused);
             learn.classList.toggle('is-playing', !paused);
-            learn.classList.toggle('is-muted', video.muted);
             playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
-            soundBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
-            updatePill();
           };
 
           const start = () => {
@@ -8194,19 +8529,43 @@
             if (p && p.catch) p.catch(() => {});
           };
 
-          const unmute = () => {
-            video.muted = false;
-            dismissed = true;
+          const setPanelHeight = () => learn.style.setProperty('--learn-panel-h', panel.offsetHeight + 'px');
+
+          const select = (id) => {
+            const clip = clips[id];
+            if (!clip) return;
+            if (id === current && loaded) return;
+            current = id;
+            if (source) source.src = clipSource(clip);
+            video.poster = clip.poster;
+            video.setAttribute('aria-label', clip.label);
+            if (kicker) kicker.textContent = clip.kicker;
+            if (titleEl) titleEl.textContent = clip.title;
+            if (excerpt) excerpt.textContent = clip.excerpt;
+            if (moreIn) moreIn.innerHTML = clip.more;
+            topicBtns.forEach((b) => {
+              const on = b.dataset.learnTopic === id;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-selected', String(on));
+            });
+            loaded = false;
+            manualPaused = false;
+            video.pause();
+            if (inView && !reduceMotion.matches) {
+              wake();
+              start();
+            } else {
+              video.load();
+            }
             sync();
+            setPanelHeight();
           };
 
-          /* Surface click: starts when paused, unmutes while playing muted, otherwise pauses */
+          /* Surface click: starts when paused, otherwise pauses */
           hit.addEventListener('click', () => {
             if (video.paused) {
               manualPaused = false;
               start();
-            } else if (video.muted && !dismissed) {
-              unmute();
             } else {
               manualPaused = true;
               video.pause();
@@ -8223,32 +8582,21 @@
             }
           });
 
-          soundBtn.addEventListener('click', () => {
-            if (video.muted) {
-              unmute();
-            } else {
-              video.muted = true;
-              sync();
-            }
-          });
+          topicBtns.forEach((b) => b.addEventListener('click', () => select(b.dataset.learnTopic)));
 
           video.addEventListener('play', sync);
           video.addEventListener('pause', sync);
-          video.addEventListener('volumechange', sync);
           video.addEventListener('ended', sync);
-          if (coarse.addEventListener) coarse.addEventListener('change', sync);
 
-          /* Keep the centre control centred in the visible footage as the description opens */
-          const setPanelHeight = () => learn.style.setProperty('--learn-panel-h', panel.offsetHeight + 'px');
           setPanelHeight();
           if ('ResizeObserver' in window) new ResizeObserver(setPanelHeight).observe(panel);
           sync();
 
-          /* Poster until the frame nears the view; play from the start once active; pause when it leaves.
-             A manual pause is remembered across scrolls, so only an automatic pause resumes on return. */
+          /* Poster until the frame nears the view; play from the start once active; pause when it leaves. */
           if ('IntersectionObserver' in window) {
             const io = new IntersectionObserver((entries) => {
               entries.forEach((entry) => {
+                inView = entry.isIntersecting;
                 if (!entry.isIntersecting) {
                   if (!video.paused) video.pause();
                   return;
@@ -8262,51 +8610,9 @@
               });
             }, { threshold: [0, 0.4] });
             io.observe(learn);
+          } else {
+            inView = true;
           }
-
-          /* "Tap to unmute" hint trails the cursor over the footage, never over the controls or description */
-          let tx = 0, ty = 0, cx = null, cy = null, raf = 0;
-          const paint = () => {
-            raf = 0;
-            if (cx === null) return;
-            if (reduceMotion.matches) {
-              cx = tx; cy = ty;
-            } else {
-              cx += (tx - cx) * 0.24;
-              cy += (ty - cy) * 0.24;
-              if (Math.abs(tx - cx) < 0.4 && Math.abs(ty - cy) < 0.4) { cx = tx; cy = ty; }
-            }
-            pill.style.transform = `translate3d(${(cx - pill.offsetWidth / 2).toFixed(1)}px, ${(cy - pill.offsetHeight / 2).toFixed(1)}px, 0)`;
-            if (cx !== tx || cy !== ty) raf = requestAnimationFrame(paint);
-          };
-
-          const showPill = (on) => {
-            if (hovering === on) return;
-            hovering = on;
-            updatePill();
-          };
-
-          learn.addEventListener('pointermove', (event) => {
-            if (event.pointerType === 'touch' || coarse.matches) return;
-            const target = event.target instanceof Element ? event.target : null;
-            if (!target || !target.closest('.learn__stage') || target.closest('.learn__center, .learn__sound')) {
-              showPill(false);
-              return;
-            }
-            const sr = stage.getBoundingClientRect();
-            const pr = panel.getBoundingClientRect();
-            const halfW = pill.offsetWidth / 2;
-            const halfH = pill.offsetHeight / 2;
-            const visibleBottom = Math.min(sr.bottom, pr.top) - sr.top;
-            const limit = Math.max(halfH + 8, visibleBottom - halfH - 6);
-            tx = Math.min(Math.max(event.clientX - sr.left, halfW + 8), sr.width - halfW - 8);
-            ty = Math.min(Math.max(event.clientY - sr.top, halfH + 8), limit);
-            if (cx === null) { cx = tx; cy = ty; }
-            showPill(true);
-            if (!raf) raf = requestAnimationFrame(paint);
-          });
-          learn.addEventListener('pointerleave', () => showPill(false));
-          learn.addEventListener('pointercancel', () => showPill(false));
 
           if (toggle && more) {
             more.setAttribute('aria-hidden', 'true');
@@ -8315,11 +8621,12 @@
               toggle.setAttribute('aria-expanded', String(open));
               more.setAttribute('aria-hidden', String(!open));
               if (toggleLabel) toggleLabel.textContent = open ? 'Show less' : 'Read more';
-              if (open) showPill(false);
+              setPanelHeight();
             });
           }
         }
       }
+
 
       /* "Try the calculators" links jump straight to the section instead of sliding through every section */
       document.addEventListener('click', (event) => {
@@ -8668,7 +8975,7 @@
             { height: from + 'px', opacity: opening ? 0 : 1 },
             { height: to + 'px', opacity: opening ? 1 : 0 },
           ],
-          { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' },
+          { duration: 300, easing: 'cubic-bezier(.65, 0, .35, 1)' },
         );
         running.set(item, anim);
         anim.finished.then(
@@ -8687,14 +8994,60 @@
       let active = items.find((item) => item.open) || null;
       let ticking = false;
       let lockUntil = 0;
+      let holdFrame = 0;
+      let holdToken = 0;
+
+      const stopHold = () => {
+        holdToken += 1;
+        if (holdFrame) { cancelAnimationFrame(holdFrame); holdFrame = 0; }
+      };
+
+      window.addEventListener('faq-skip', () => {
+        stopHold();
+        lockUntil = performance.now() + 700;
+      });
+
+      /* Offset collapsed-reply layout shift and glide the chosen question to the centre line */
+      const holdAtCenter = (item, glide) => {
+        stopHold();
+        const token = holdToken;
+        const first = item.querySelector('.faq-item__q');
+        if (!first) return;
+        let lastTop = first.getBoundingClientRect().top + window.scrollY;
+        const start = performance.now();
+        let applied = 0;
+        const duration = 360;
+        const step = () => {
+          if (token !== holdToken) return;
+          const q = item.querySelector('.faq-item__q');
+          if (!q) return;
+          const top = q.getBoundingClientRect().top + window.scrollY;
+          const shift = top - lastTop;
+          lastTop = top;
+          let move = Math.abs(shift) > 0.5 ? shift : 0;
+          if (glide) {
+            const t = Math.min(1, (performance.now() - start) / duration);
+            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const want = glide * eased;
+            if (Math.abs(want - applied) > 0.5) {
+              move += want - applied;
+              applied = want;
+            }
+          }
+          if (Math.abs(move) > 0.5) window.scrollBy({ top: move, behavior: 'instant' });
+          holdFrame = performance.now() - start < duration + 20 ? requestAnimationFrame(step) : 0;
+        };
+        holdFrame = requestAnimationFrame(step);
+      };
 
       /* One reply at a time: opening any question closes the previous one */
-      const switchTo = (next) => {
+      const switchTo = (next, glide) => {
         if (next === active) return;
         const prev = active;
         active = next;
         if (next) setOpen(next, true);
         if (prev) setOpen(prev, false);
+        if (next && !reduceMotion.matches) holdAtCenter(next, glide || 0);
       };
 
       items.forEach((item) => {
@@ -8703,26 +9056,19 @@
         summary.addEventListener('click', (e) => {
           if (reduceMotion.matches || typeof item.querySelector('.faq-item__body').animate !== 'function') return;
           e.preventDefault();
-          lockUntil = performance.now() + 320;
+          stopHold();
+          lockUntil = performance.now() + 400;
           if (item === active) {
             setOpen(item, false);
             active = null;
           } else {
-            switchTo(item);
+            switchTo(item, 0);
           }
         });
       });
 
-      /* Scroll spy: the question closest to the vertical centre of the frame opens; the rest close */
-      const drift = () => {
-        if (!section || reduceMotion.matches) return;
-        const y = window.scrollY - section.offsetTop + (window.innerHeight || 0) / 2;
-        section.style.setProperty('--faq-y', Math.round(y) + 'px');
-      };
-
       const syncToCenter = () => {
         ticking = false;
-        drift();
         if (!section || performance.now() < lockUntil) return;
         const center = (window.innerHeight || document.documentElement.clientHeight) / 2;
         const sec = section.getBoundingClientRect();
@@ -8730,16 +9076,18 @@
 
         let target = null;
         let best = Infinity;
+        let targetMid = 0;
         items.forEach((item) => {
           const q = item.querySelector('.faq-item__q');
           if (!q) return;
           const r = q.getBoundingClientRect();
-          const d = Math.abs((r.top + r.bottom) / 2 - center);
-          if (d < best) { best = d; target = item; }
+          const mid = (r.top + r.bottom) / 2;
+          const d = Math.abs(mid - center);
+          if (d < best) { best = d; target = item; targetMid = mid; }
         });
         if (!target || target === active) return;
-        switchTo(target);
-        lockUntil = performance.now() + 320;
+        switchTo(target, targetMid - center);
+        lockUntil = performance.now() + 400;
       };
 
       window.addEventListener('scroll', () => {
@@ -8747,60 +9095,47 @@
         ticking = true;
         requestAnimationFrame(syncToCenter);
       }, { passive: true });
-      requestAnimationFrame(() => {
-        drift();
-        syncToCenter();
-      });
+      requestAnimationFrame(syncToCenter);
     })();
   </script>
   <script>
-    /* Launch updates popup */
+    /* Skip-FAQ control: flips direction through the section and jumps to the neighbour section */
     (() => {
-      const dialog = document.querySelector('[data-updates-dialog]');
-      if (!dialog || typeof dialog.showModal !== 'function') return;
-      const openers = document.querySelectorAll('[data-updates-open]');
-      const closeBtn = dialog.querySelector('[data-updates-close]');
-      const form = dialog.querySelector('[data-updates-form]');
-      const field = dialog.querySelector('input[type="email"]');
-      const status = dialog.querySelector('[data-updates-status]');
-
-      const setStatus = (message, state) => {
-        status.textContent = message;
-        if (state) status.dataset.state = state;
-        else delete status.dataset.state;
+      const section = document.querySelector('#faq');
+      const btn = document.querySelector('[data-faq-skip]');
+      if (!section || !btn) return;
+      let ticking = false;
+      const sync = () => {
+        ticking = false;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const visible = rect.top < vh * 0.72 && rect.bottom > vh * 0.28;
+        btn.classList.toggle('is-visible', visible);
+        const mid = rect.top + rect.height / 2;
+        const dir = vh / 2 < mid ? 'down' : 'up';
+        if (btn.dataset.dir !== dir) {
+          btn.dataset.dir = dir;
+          btn.setAttribute('aria-label', dir === 'down' ? 'Skip FAQ to the next section' : 'Skip FAQ to the previous section');
+        }
       };
-
-      openers.forEach((el) => {
-        el.addEventListener('click', () => {
-          if (!dialog.open) dialog.showModal();
-          field.focus();
-        });
-      });
-
-      closeBtn.addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
-      });
-
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const value = (field.value || '').trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-          field.setAttribute('aria-invalid', 'true');
-          setStatus('Enter a valid email address, like you@example.com.', 'error');
-          field.focus();
-          return;
-        }
-        field.removeAttribute('aria-invalid');
-        setStatus("Thanks. We'll email you when the app launches.", 'ok');
-        form.reset();
-      });
-
-      field.addEventListener('input', () => {
-        if (field.getAttribute('aria-invalid') === 'true') {
-          field.removeAttribute('aria-invalid');
-          setStatus('', '');
-        }
+      const queue = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(sync);
+      };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      sync();
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.dir === 'down' ? section.nextElementSibling : section.previousElementSibling;
+        if (!target) return;
+        window.dispatchEvent(new Event('faq-skip'));
+        const root = document.documentElement;
+        const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - offset);
+        root.style.scrollBehavior = '';
+        sync();
       });
     })();
   </script>
